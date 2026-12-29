@@ -1,0 +1,23 @@
+# Saúde Jacarezinho — Saúde para Todos
+
+Painel cidadão **independente** de Jacarezinho/PR para consultar remédio, posto de saúde, fila do SUS, direitos e canais oficiais, com linguagem simples e letra grande.
+
+> Não é site oficial da Prefeitura, da Secretaria de Saúde, do SUS ou do Governo. O visual segue o padrão limpo de sistemas públicos (SUS/gov.br) só para facilitar o uso.
+
+## O que tem
+
+- Busca de remédio em catálogo local com último saldo validado, data/hora da leitura, aviso de dado antigo e botão para conferir na consulta oficial do município.
+- Postos de saúde com endereço, telefone clicável, equipe agregada e divergências entre Prefeitura e CNES declaradas.
+- Farmácia Popular, fila do SUS como ponte oficial, vacina, dengue e arboviroses, dinheiro da saúde e canais oficiais.
+- Seção **“Você tem direito. Veja como pedir”**: remédio negado, fila, TFD/transporte, exame/consulta/cirurgia, saúde bucal, saúde mental/CAPS, vacina atrasada, agente comunitário, Cartão SUS, ouvidoria e direitos do paciente.
+- Seção **“Doenças acompanhadas em Jacarezinho”**, só com dado público validado e datado, sem ranking inventado.
+
+## Fontes e limitações
+
+Dados de fontes públicas oficiais, sempre com fonte e data na página: consulta municipal de medicamentos, Prefeitura/Secretaria de Saúde de Jacarezinho, CNES/DataSUS, e-Gestor APS, Farmácia Popular/Ministério da Saúde, Fundo Nacional de Saúde/InvestSUS, Portal da Transparência, InfoDengue, IBGE e legislação federal.
+
+Limitações declaradas na página: saldo de remédio muda e não é garantia de dispensação; não há estoque por posto comprovado; não há promessa de tempo real; fila completa e número agregado de fila não são exibidos; dado pessoal, prontuário e nome de profissional não entram.
+
+## Crédito
+
+Feito por **@karlos_dev** — Karlos | IA • Tech • Cultura, Jacarezinho/PR.

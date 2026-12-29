@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Saúde Jacarezinho — remédio, posto, fila e canais oficiais</title>
+<meta name="description" content="Painel cidadão independente de Jacarezinho/PR: consulte remédio, encontre seu posto de saúde, a fila do SUS e os canais oficiais, com fontes públicas e data." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#1351b4; --azul-escuro:#071d41; --azul-medio:#0c326f;
+    --verde:#168821; --verde-claro:#e6f4ea;
+    --amarelo:#ffcd07; --amarelo-fundo:#fff5c2;
+    --vermelho:#b3261e; --vermelho-fundo:#fdecea;
+    --texto:#1b1b1b; --texto-2:#454545; --linha:#c9d4e4;
+    --fundo:#f4f7fb; --cartao:#ffffff; --azul-fundo:#eaf1fb;
+    --raio:14px; --sombra:0 2px 10px rgba(7,29,65,.10);
+    --fonte:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--fundo); color:var(--texto);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:var(--fonte); line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--azul)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  .faixa{background:var(--azul-escuro);color:#fff;font-size:.82rem}
+  .faixa .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+  .faixa .fonte{opacity:.85}
+  .btn-fonte{background:transparent;border:1.5px solid #fff;color:#fff;border-radius:999px;
+    min-height:36px;padding:4px 16px;font:inherit;font-weight:700;cursor:pointer}
+  .btn-fonte:active{background:rgba(255,255,255,.18)}
+
+  header.topo{background:linear-gradient(135deg,var(--azul-medio),var(--azul) 70%);color:#fff}
+  .topo .wrap{padding-top:30px;padding-bottom:34px}
+  .marca{display:flex;align-items:center;gap:16px}
+  .marca .cruz{flex:0 0 auto;width:62px;height:62px;border-radius:16px;background:#fff;
+    display:grid;place-items:center;box-shadow:var(--sombra)}
+  .marca h1{margin:0;font-size:clamp(1.9rem,5.5vw,2.7rem);line-height:1.12;font-weight:800;letter-spacing:-.01em}
+  .marca .cidade{font-size:1rem;font-weight:600;opacity:.92;margin-top:2px}
+  .topo p.lead{margin:18px 0 0;font-size:1.18rem;max-width:660px}
+  .selo{display:inline-block;margin-top:16px;background:rgba(255,255,255,.14);
+    border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 16px;
+    font-size:.9rem;font-weight:600}
+
+  nav.acoes{margin:-22px auto 0;position:relative;z-index:2}
+  .acoes .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .acao{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);
+    box-shadow:var(--sombra);padding:18px 14px;text-decoration:none;color:var(--texto);
+    display:flex;flex-direction:column;gap:8px;min-height:118px}
+  .acao:active{border-color:var(--azul)}
+  .acao .ic{width:44px;height:44px;border-radius:12px;background:var(--azul-fundo);display:grid;place-items:center}
+  .acao.verde .ic{background:var(--verde-claro)}
+  .acao strong{font-size:1.05rem;line-height:1.25}
+  .acao span{font-size:.9rem;color:var(--texto-2);line-height:1.35}
+
+  section{padding:38px 0 6px}
+  h2{font-size:clamp(1.45rem,4vw,1.9rem);margin:0 0 6px;color:var(--azul-escuro);line-height:1.2}
+  h3{color:var(--azul-escuro)}
+  .sub{margin:0 0 20px;color:var(--texto-2);max-width:760px}
+  .cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);
+    box-shadow:var(--sombra);padding:22px}
+  .cartao h3{margin-top:0}
+
+  .recesso{margin-top:26px;background:var(--amarelo-fundo);border:2px solid var(--amarelo);
+    border-radius:var(--raio);padding:18px 20px;display:flex;gap:14px}
+  .recesso .ic{flex:0 0 auto;margin-top:2px}
+  .recesso p{margin:0}
+  .recesso p + p{margin-top:6px}
+
+  .busca{display:flex;gap:10px;flex-wrap:wrap}
+  .busca label{flex:1 1 100%;font-weight:700}
+  .busca input{flex:1 1 260px;min-height:60px;font:inherit;font-size:1.15rem;
+    padding:12px 16px;border:2px solid var(--azul);border-radius:12px;background:#fff;color:var(--texto)}
+  .busca input::placeholder{color:#6b6b6b}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:60px;padding:12px 26px;border-radius:999px;border:2px solid var(--azul);
+    background:var(--azul);color:#fff;font:inherit;font-weight:700;font-size:1.05rem;
+    text-decoration:none;cursor:pointer;text-align:center}
+  .btn:active{background:var(--azul-medio)}
+  .btn.secundario{background:#fff;color:var(--azul)}
+  .btn.verde{background:var(--verde);border-color:var(--verde)}
+  .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+  .chips .rotulo{font-size:.92rem;color:var(--texto-2);font-weight:600}
+  .chip{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--azul);
+    background:var(--azul-fundo);color:var(--azul-medio);font:inherit;font-weight:600;cursor:pointer}
+  .chip:active{background:#d6e4f7}
+
+  .resultado{margin-top:20px;border-radius:var(--raio);padding:20px;display:none}
+  .resultado.mostrar{display:block}
+  .resultado.tem{background:var(--verde-claro);border:1.5px solid var(--verde)}
+  .resultado.naotem{background:var(--vermelho-fundo);border:1.5px solid var(--vermelho)}
+  .resultado.geral{background:var(--azul-fundo);border:1.5px solid var(--azul)}
+  .resultado h3{margin:0 0 6px;font-size:1.3rem}
+  .resultado .saldo{font-size:2rem;font-weight:800;line-height:1.15}
+  .resultado p{margin:8px 0 0}
+  .resultado .antigo{background:#fff;border:1.5px solid var(--amarelo);border-radius:10px;padding:10px 14px;font-weight:700}
+  .resultado .gratis{background:#fff;border:1.5px solid var(--verde);border-radius:10px;padding:10px 14px}
+
+  .aviso{background:var(--amarelo-fundo);border:1.5px solid var(--amarelo);
+    border-radius:var(--raio);padding:18px 20px;margin-top:18px;display:flex;gap:14px}
+  .aviso .ic{flex:0 0 auto;margin-top:2px}
+  .aviso p{margin:0}
+  .aviso p + p{margin-top:8px}
+
+  ol.passos{margin:0;padding-left:1.4em}
+  ol.passos li{margin:8px 0}
+  ul.simples{margin:0;padding-left:1.3em}
+  ul.simples li{margin:8px 0}
+
+  .filtro{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .filtro input{flex:1 1 260px;min-height:56px;font:inherit;font-size:1.05rem;
+    padding:10px 16px;border:2px solid var(--linha);border-radius:12px;background:#fff;color:var(--texto)}
+  .postos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .posto{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);
+    box-shadow:var(--sombra);padding:20px;display:flex;flex-direction:column;gap:10px}
+  .posto h3{margin:0;font-size:1.12rem;line-height:1.3}
+  .posto .bairro{display:inline-block;align-self:flex-start;background:var(--azul-fundo);
+    color:var(--azul-medio);font-weight:700;font-size:.85rem;border-radius:999px;padding:3px 12px}
+  .posto .bairro.so-cnes{background:var(--amarelo-fundo);color:#5c4700}
+  .posto address{font-style:normal;color:var(--texto-2)}
+  .posto .equipe{font-size:.95rem;background:var(--fundo);border-radius:10px;padding:10px 14px}
+  .posto .ressalva{font-size:.88rem;color:var(--texto-2);border-top:1px dashed var(--linha);padding-top:10px}
+  .posto .tel{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:56px;border-radius:999px;background:var(--verde);color:#fff;
+    font-weight:700;font-size:1.08rem;text-decoration:none;padding:10px 16px;text-align:center}
+  .posto .tel:active{background:#116b1b}
+  .sem-resultado{display:none;background:var(--cartao);border:1px dashed var(--linha);
+    border-radius:var(--raio);padding:22px;text-align:center;color:var(--texto-2)}
+
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .numero-grande{font-size:2.6rem;font-weight:800;color:var(--azul);line-height:1}
+  .canal{display:flex;flex-direction:column;gap:8px}
+  .canal h3{margin:0;font-size:1.15rem}
+  .canal p{margin:0;color:var(--texto-2)}
+  .canal .btn{margin-top:auto;min-height:54px}
+  .confirmar{font-size:.88rem;color:var(--texto-2)}
+  .tag{display:inline-block;background:var(--amarelo-fundo);border:1px solid var(--amarelo);
+    color:#5c4700;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;vertical-align:middle}
+
+  .resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+  .resumo .item{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);
+    box-shadow:var(--sombra);padding:18px;text-align:center}
+  .resumo .num{font-size:2.1rem;font-weight:800;color:var(--azul);line-height:1.1}
+  .resumo .rot{font-size:.92rem;color:var(--texto-2);margin-top:4px}
+
+  .barras{margin:14px 0 4px;display:grid;gap:12px}
+  .barra .rotulo{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.95rem}
+  .barra .trilho{background:var(--azul-fundo);border-radius:999px;height:18px;overflow:hidden}
+  .barra .preenche{background:var(--azul);height:100%;border-radius:999px}
+  .barra.verde .preenche{background:var(--verde)}
+
+  .grade-numeros{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .grade-numeros .cartao{padding:18px}
+  .grade-numeros .num{font-size:1.9rem;font-weight:800;color:var(--azul);line-height:1.15}
+  .grade-numeros p{margin:6px 0 0;color:var(--texto-2);font-size:.95rem}
+
+  .tabela{width:100%;border-collapse:collapse}
+  .tabela th,.tabela td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--linha);vertical-align:top}
+  .tabela th{color:var(--azul-escuro)}
+  details{margin-top:16px;background:var(--cartao);border:1px solid var(--linha);
+    border-radius:var(--raio);box-shadow:var(--sombra);padding:18px 20px}
+  summary{font-weight:700;color:var(--azul-escuro);cursor:pointer;min-height:44px;display:flex;align-items:center}
+  details ul{margin:8px 0;padding-left:1.3em}
+  details li{margin:7px 0}
+
+  footer{margin-top:48px;background:var(--azul-escuro);color:#dbe7f7}
+  footer .wrap{padding-top:30px;padding-bottom:38px}
+  footer h2{color:#fff;font-size:1.25rem}
+  footer a{color:#fff}
+  footer ul{margin:10px 0;padding-left:1.3em}
+  footer li{margin:7px 0}
+  footer .credito{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);
+    font-size:.95rem;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+
+  .direitos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  details.direito{margin-top:0;padding:0;overflow:hidden}
+  details.direito summary{padding:18px 20px 6px;font-size:1.12rem;line-height:1.3}
+  details.direito .teaser{margin:0;padding:0 20px 16px;color:var(--texto-2);font-size:.97rem}
+  details.direito .corpo{padding:0 20px 20px;border-top:1px dashed var(--linha)}
+  details.direito .corpo p{margin:12px 0 0}
+  details.direito .corpo ol,details.direito .corpo ul{margin:6px 0 0;padding-left:1.3em}
+  details.direito .corpo li{margin:6px 0}
+  .rotulo-campo{font-weight:800;color:var(--azul-escuro)}
+  .tag.ok{background:var(--verde-claro);border-color:var(--verde);color:#0d5c17}
+  .texto-pronto{background:var(--azul-fundo);border:1.5px dashed var(--azul);border-radius:10px;
+    padding:14px 16px;margin-top:12px;font-size:.98rem}
+  .btn-copiar{margin-top:12px;min-height:52px;padding:10px 22px;border-radius:999px;border:2px solid var(--azul);
+    background:#fff;color:var(--azul);font:inherit;font-weight:700;cursor:pointer}
+  .fonte-cartao{font-size:.86rem;color:var(--texto-2)}
+
+  @media (max-width:760px){
+    .direitos{grid-template-columns:1fr}
+    .acoes .grade{grid-template-columns:1fr 1fr}
+    .duas{grid-template-columns:1fr}
+    .resumo{grid-template-columns:1fr 1fr}
+    .busca .btn{flex:1 1 100%}
+    .botoes .btn{flex:1 1 100%}
+    .cartao{padding:18px}
+    .tabela thead{display:none}
+    .tabela,.tabela tbody,.tabela tr,.tabela td{display:block;width:100%}
+    .tabela tr{border-bottom:2px solid var(--linha);padding:10px 0}
+    .tabela td{border-bottom:none;padding:4px 2px}
+    .tabela td:first-child{font-weight:700;color:var(--azul-escuro)}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<!-- Vercel Web Analytics --><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head>
+<body>
+
+<div class="faixa">
+  <div class="wrap">
+    <span><strong>Saúde Jacarezinho</strong> <span class="fonte">· painel cidadão independente, com fontes oficiais</span></span>
+    <button class="btn-fonte" id="btnFonte" type="button" aria-label="Aumentar o tamanho da letra">A+ letra maior</button>
+  </div>
+</div>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="marca">
+      <span class="cruz" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z" fill="#168821"/></svg>
+      </span>
+      <div>
+        <h1>Saúde Jacarezinho</h1>
+        <div class="cidade">Jacarezinho · Paraná</div>
+      </div>
+    </div>
+    <p class="lead">Consulte se tem remédio, encontre seu posto de saúde, veja sua fila e fale com os canais oficiais — sem sair de casa à toa.</p>
+    <span class="selo">Não é site oficial da Prefeitura. Os dados vêm de fontes públicas, com a data de cada consulta.</span>
+  </div>
+</header>
+
+<nav class="acoes wrap" aria-label="Ações rápidas">
+  <div class="grade">
+    <a class="acao verde" href="#remedio">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#168821" stroke-width="2" stroke-linecap="round"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7l7-7z"/><path d="m7 10 7 7"/></svg></span>
+      <strong>Tem meu remédio?</strong><span>Busque aqui e veja o último saldo conferido</span>
+    </a>
+    <a class="acao" href="#postos">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1351b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <strong>Meu posto de saúde</strong><span>Endereço, telefone e equipe das unidades</span>
+    </a>
+    <a class="acao" href="#fila">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1351b4" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <strong>Minha fila do SUS</strong><span>Consulta oficial com CPF ou Cartão SUS</span>
+    </a>
+    <a class="acao" href="#farmacia-popular">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1351b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M12 9v6M9 12h6"/></svg></span>
+      <strong>Farmácia Popular</strong><span>Remédio de graça ou com desconto</span>
+    </a>
+    <a class="acao" href="#vacina-dengue">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1351b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span>
+      <strong>Vacina e dengue</strong><span>Arboviroses e sala de vacina</span>
+    </a>
+    <a class="acao" href="#canais">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1351b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+      <strong>Falar com a Saúde</strong><span>Secretaria, farmácia e ouvidoria</span>
+    </a>
+    <a class="acao verde" href="#direitos">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#168821" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l7-4 7 4"/><path d="M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0z"/></svg></span>
+      <strong>Você tem direito</strong><span>O que pedir, onde ir e o que fazer se negarem</span>
+    </a>
+    <a class="acao" href="#doencas">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1351b4" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>
+      <strong>Doenças na cidade</strong><span>O que está circulando, sinais de alerta e prevenção</span>
+    </a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="recesso" role="note">
+    <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a5b00" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+    <div>
+      <p><strong>Recesso de fim de ano: de 21/12/2026 a 03/01/2027, retorno em 04/01/2027</strong> (Decreto nº 11.625/2026).</p>
+      <p>Na saúde, <strong>Secretaria, UBS, Centro de Pediatria, Laboratório e Farmácia Municipal</strong> têm expediente normal em <strong>21, 22, 23, 28, 29 e 30/12/2026</strong>; em <strong>24 e 31/12, até 12h</strong>. O PAP segue com atendimento normal, conforme o aviso. Mesmo assim, <strong>ligue antes de ir</strong>. Em emergência, ligue <a href="tel:192"><strong>192</strong></a>.</p>
+    </div>
+  </div>
+
+  <div class="resumo" aria-label="Resumo em números">
+    <div class="item"><div class="num">10 + 1</div><div class="rot">unidades na lista da Prefeitura + 1 só no cadastro do Ministério (CNES)</div></div>
+    <div class="item"><div class="num">9</div><div class="rot">farmácias credenciadas ativas na Farmácia Popular (painel oficial, dados até 28/12/2026)</div></div>
+    <div class="item"><div class="num">57</div><div class="rot">agentes comunitários ativos; cobertura de 78,99% (e-Gestor APS, out/2026)</div></div>
+    <div class="item"><div class="num">(43) 3911-3059</div><div class="rot">telefone da Secretaria na página municipal — há divergência na home, veja Canais</div></div>
+  </div>
+
+  <!-- REMÉDIO -->
+  <section id="remedio" aria-labelledby="titulo-remedio">
+    <h2 id="titulo-remedio">Tem meu remédio?</h2>
+    <p class="sub">Busque aqui dentro do painel, pelo nome <strong>sem a marca</strong> (por exemplo: <em>losartana</em>, <em>metformina 500</em>). Você vê o <strong>último saldo conferido</strong> na consulta oficial da Prefeitura, com data e hora. Para a confirmação final, o botão leva ao site oficial — lá é preciso digitar o nome de novo, porque o site oficial não abre já com o remédio buscado.</p>
+
+    <div class="cartao">
+      <form class="busca" id="formBusca">
+        <label for="campoRemedio">Nome do remédio</label>
+        <input id="campoRemedio" type="search" autocomplete="off" placeholder="Ex.: losartana" />
+        <button class="btn verde" type="submit">Verificar</button>
+      </form>
+
+      <div class="chips">
+        <span class="rotulo">Catálogo relido em 29/12/2026 às 13h42:</span>
+        <button class="chip" type="button" data-remedio="losartana 50">Losartana 50 mg</button>
+        <button class="chip" type="button" data-remedio="metformina 500">Metformina 500 mg</button>
+        <button class="chip" type="button" data-remedio="metformina 850">Metformina 850 mg</button>
+        <button class="chip" type="button" data-remedio="hidroclorotiazida">Hidroclorotiazida 25 mg</button>
+      </div>
+      <div class="chips">
+        <span class="rotulo">Conferidos na madrugada de 29/12, ~0h30:</span>
+        <button class="chip" type="button" data-remedio="anlodipino">Anlodipino 5 mg</button>
+        <button class="chip" type="button" data-remedio="enalapril">Enalapril 20 mg</button>
+        <button class="chip" type="button" data-remedio="fluoxetina">Fluoxetina 20 mg</button>
+        <button class="chip" type="button" data-remedio="ibuprofeno">Ibuprofeno 600 mg</button>
+        <button class="chip" type="button" data-remedio="amoxicilina">Amoxicilina 500 mg</button>
+      </div>
+
+      <div class="resultado" id="resultado" role="status" aria-live="polite"></div>
+
+      <div class="aviso">
+        <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a5b00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg></span>
+        <div>
+          <p><strong>O saldo muda durante o dia.</strong> A página oficial não mostra a data nem a hora da atualização, e a lista não diz em qual posto o remédio está. Nos exemplos com saldo, o detalhe apareceu concentrado no <strong>Almoxarifado Central – CAF Farmácia, Rua Paraná, 478, Centro</strong>, sem divisão por posto.</p>
+          <p>Saldo zerado na tela não prova falta em toda a rede. Se a leitura passar de <strong>24 horas</strong>, o painel avisa que o dado está antigo. Se uma coleta falhar, o painel mostra <strong>“sem leitura nova”</strong> — nunca zero. <strong>Confirme na sua unidade antes de ir</strong> e não troque a dose, não parta nem junte comprimidos e não pare o tratamento por conta própria.</p>
+        </div>
+      </div>
+
+      <p style="margin:20px 0 10px"><strong>Como conferir agora na página oficial:</strong></p>
+      <ol class="passos">
+        <li>Toque no botão abaixo para abrir a consulta da Prefeitura.</li>
+        <li>Digite o nome do remédio sem a marca e toque em “Procurar”.</li>
+        <li>Olhe o número na coluna <strong>“Saldo Disponível”</strong>. Se tiver saldo, ligue para o seu posto e confirme antes de sair de casa.</li>
+      </ol>
+      <div class="botoes">
+        <a class="btn" href="https://jacarezinho.celk.com.br/consulta-medicamento" target="_blank" rel="noopener">Conferir agora no site oficial</a>
+        <a class="btn secundario" href="tel:+554339113059">Ligar para a Secretaria: (43) 3911-3059</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTOS -->
+  <section id="postos" aria-labelledby="titulo-postos">
+    <h2 id="titulo-postos">Postos de saúde de Jacarezinho</h2>
+    <p class="sub">A página da Prefeitura lista <strong>10 unidades</strong>; o cadastro do Ministério da Saúde (CNES) tem <strong>11</strong> — a USF Aeroporto II, no Jardim Paraíso, não consta na página da Prefeitura e está marcada abaixo. O horário informado pela Prefeitura é <strong>08h–11h30 e 13h–17h</strong>; vários cadastros do CNES mostram 07h–17h. Onde as fontes divergem, a diferença está anotada no cartão. Na leitura de 29/12/2026, a página de UBS trazia 10 entradas, incluindo <strong>“Covid Sentinela”</strong> — sinal de possível desatualização parcial — e <strong>sem horário por unidade</strong>. <strong>Ligue e confirme antes de ir</strong>, ainda mais no recesso.</p>
+
+    <div class="aviso" style="margin:0 0 18px">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a5b00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg></span>
+      <p><strong>A Prefeitura ainda não publica qual posto atende cada bairro.</strong> Aqui você vê onde fica cada posto, pelo bairro em que ele está. Na dúvida sobre onde você é atendido, ligue para a Secretaria de Saúde: <a href="tel:+554339113059"><strong>(43) 3911-3059</strong></a>.</p>
+    </div>
+
+    <div class="filtro">
+      <input id="filtroPosto" type="search" placeholder="Buscar por bairro ou nome do posto…" aria-label="Buscar posto por bairro ou nome" />
+    </div>
+
+    <div class="postos" id="listaPostos"></div>
+    <p class="sem-resultado" id="semPosto">Nenhum posto encontrado com esse nome. Tente o nome do bairro, como “Panorama” ou “Aeroporto”.</p>
+
+    <div class="aviso">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a5b00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg></span>
+      <p>A equipe de cada posto é <strong>contagem de vínculos cadastrados por ocupação no CNES</strong> (espelhos do cadastro datados de cerca de 10/2026), sem nome de profissional. É cadastro, não escala do dia: quem trabalha em dois postos conta duas vezes, e o número pode estar defasado.</p>
+    </div>
+
+    <h3 style="margin:30px 0 6px;font-size:1.3rem">Outros serviços do SUS na cidade</h3>
+    <p class="sub">Consulta com especialista, CAPS e exames especializados geralmente começam no posto, que faz o encaminhamento. Hospital é para urgência — em emergência ligue <a href="tel:192"><strong>192</strong></a>.</p>
+    <div class="postos">
+      <article class="posto">
+        <span class="bairro so-cnes">Não consta na página de UBS da Prefeitura</span>
+        <h3>Instituto da Mulher Casa Rosa</h3>
+        <address>Rua Marechal Deodoro da Fonseca, 26, Centro</address>
+        <div class="ressalva">Consta no CNES. O telefone diverge entre cadastros: (43) 3911-3052 e (43) 3911-3210. Confirme na Secretaria se um não atender.</div>
+        <a class="tel" href="tel:+554339113052">Ligar: (43) 3911-3052</a>
+      </article>
+      <article class="posto">
+        <span class="bairro">Centro · urgência 24h</span>
+        <h3>Santa Casa de Misericórdia</h3>
+        <address>Av. Getúlio Vargas, 1248, Centro</address>
+        <a class="tel" href="tel:+554335271022">Ligar: (43) 3527-1022</a>
+      </article>
+      <article class="posto">
+        <span class="bairro">Regional · 22 municípios</span>
+        <h3>CISNORPI — consórcio regional de saúde</h3>
+        <address>Rua Paraná, 1261, Centro</address>
+        <div class="ressalva">Especialidades e exames da região. O acesso normalmente é por encaminhamento do posto.</div>
+        <a class="tel" href="tel:+554335111800">Ligar: (43) 3511-1800</a>
+      </article>
+      <article class="posto">
+        <span class="bairro">Saúde mental</span>
+        <h3>CAPS AD — álcool e outras drogas</h3>
+        <address>Rua Expedicionários, 1261</address>
+        <div class="ressalva">Na lista estadual da 19ª Regional (leitura de 29/12/2026): <strong>CAPS AD</strong> — Rua dos Expedicionários, 1261, Centro, (43) 3511-1800; <strong>CAPS II</strong> (saúde mental) — Rua Dr. Heraclio Gomes, 468, Centro, (43) 3525-8213. Horário de acolhimento e demanda espontânea não confirmados: ligue antes.</div>
+        <a class="tel" href="tel:+554335111800">Ligar: (43) 3511-1800</a>
+      </article>
+      <article class="posto">
+        <span class="bairro">Centro</span>
+        <h3>Centro Municipal de Especialidades</h3>
+        <address>Rua Coronel Cecílio Rocha, Centro (número não confirmado no cadastro)</address>
+        <a class="tel" href="tel:+554339113044">Ligar: (43) 3911-3044</a>
+      </article>
+      <article class="posto">
+        <span class="bairro">Centro</span>
+        <h3>Centro Municipal de Pediatria</h3>
+        <address>Av. Manoel Ribas, 916, Centro</address>
+        <div class="ressalva">Telefone não confirmado nesta validação. Confirme na Secretaria: (43) 3911-3059.</div>
+        <a class="tel" href="tel:+554339113059">Ligar para a Secretaria</a>
+      </article>
+      <article class="posto">
+        <span class="bairro">Centro · saúde bucal</span>
+        <h3>CEO — Centro de Especialidades Odontológicas</h3>
+        <address>Rua Coronel Figueiredo, Centro (número não consta no cadastro)</address>
+        <div class="ressalva">Dor de dente pelo SUS começa no posto do bairro; se precisar de especialista, o posto encaminha.</div>
+        <a class="tel" href="tel:+554339113059">Ligar para a Secretaria</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- FILA -->
+  <section id="fila" aria-labelledby="titulo-fila">
+    <h2 id="titulo-fila">Minha fila do SUS</h2>
+    <p class="sub">A Prefeitura tem a consulta oficial <strong>“Lista de Espera SUS”</strong>. A sua posição é consulta pessoal, com <strong>CPF ou Cartão SUS</strong>, direto na página oficial. Este painel não pede nem guarda o seu CPF.</p>
+    <div class="cartao">
+      <ol class="passos">
+        <li>Toque no botão abaixo para abrir a Lista de Espera oficial.</li>
+        <li>Escolha <strong>“Consultar por CPF/CNS”</strong> e informe o seu documento só na página oficial.</li>
+        <li>Está esperando e ninguém dá previsão? Peça o <strong>protocolo do encaminhamento</strong> na unidade e registre na Ouvidoria da Saúde ou ligue <a href="tel:136"><strong>136</strong></a>.</li>
+      </ol>
+      <div class="botoes">
+        <a class="btn" href="https://jacarezinho.celk.com.br/lista-publica" target="_blank" rel="noopener">Abrir a Lista de Espera oficial</a>
+        <a class="btn secundario" href="tel:136">Ouvidoria do SUS: 136</a>
+      </div>
+      <p class="confirmar" style="margin:16px 0 0">Este painel não mostra número total da fila: a fila completa não foi aberta nesta validação, para não expor dado pessoal. A transparência da fila por especialidade é prevista em lei estadual do Paraná.</p>
+    </div>
+  </section>
+
+  <!-- FARMÁCIA POPULAR -->
+  <section id="farmacia-popular" aria-labelledby="titulo-fp">
+    <h2 id="titulo-fp">Farmácia Popular</h2>
+    <p class="sub">Se o remédio faltar no posto, ele pode estar numa farmácia credenciada do programa Farmácia Popular. Desde <strong>14/02/2025</strong>, os <strong>41 itens do elenco são 100% gratuitos</strong> — incluindo <strong>losartana 50 mg, hidroclorotiazida 25 mg e metformina 500 mg, 500 mg ação prolongada e 850 mg</strong> — confirmados no elenco oficial atualizado em <strong>31/08/2026</strong>.</p>
+    <div class="duas">
+      <div class="cartao">
+        <div class="numero-grande">9</div>
+        <p style="margin:8px 0 0"><strong>farmácias credenciadas ativas em Jacarezinho</strong></p>
+        <p>Confirmado no <a href="https://infoms.saude.gov.br/extensions/SEIDIGI_DEMAS_PFPB_ENDERECOS/index.html" target="_blank" rel="noopener">painel oficial do Ministério da Saúde</a>, atualizado em <strong>29/12/2026 às 07h25</strong>, com dados até <strong>28/12/2026</strong>. Isso confirma o <strong>credenciamento</strong>, não que o remédio esteja na prateleira hoje. Procure o selo “Aqui Tem Farmácia Popular” e confirme na loja antes de ir.</p>
+        <ul class="simples">
+          <li>Drogaria Popular — Rua João Carlos Elias, 88, Centro</li>
+          <li>Farmácia Biofarma — Rua Padre Mello, 800, Centro</li>
+          <li>Farmácia Lavínia — Rua Coronel Batista, 283, Centro</li>
+          <li>Farmácia Santa Terezinha — Rua Paraná, 888, Centro</li>
+          <li>Multfarma — Rua Santos Dumont, 200, Centro</li>
+          <li>V. Barbosa Drogaria — Rua Paraná, 951, Centro</li>
+          <li>Dressa Farma — Rua José Pavan, 564, Vila São Pedro</li>
+          <li>Drogaria Fernando — Rua Dr. João de Aguiar, 255, Vila Setti</li>
+          <li>Drogaria Lavínia — Rua Fernando Botarelli, 330, Aeroporto</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <h3>O que levar para retirar</h3>
+        <ul class="simples">
+          <li><strong>Receita válida</strong> (do SUS ou de médico particular)</li>
+          <li><strong>Documento com foto</strong></li>
+          <li><strong>CPF</strong></li>
+        </ul>
+        <p>A receita vale <strong>até 180 dias</strong> para a maioria dos itens e <strong>até 365 dias</strong> para anticoncepcionais. <strong>Fralda geriátrica</strong> também entra no programa para quem tem 60 anos ou mais ou pessoa com deficiência, com prescrição.</p>
+        <p>A farmácia confere tudo no sistema do Ministério da Saúde na hora da retirada. Estar no elenco gratuito não garante que tenha na prateleira hoje, nem de uma marca específica.</p>
+        <p>Se cobrarem por remédio do elenco gratuito, denuncie na <strong>Ouvidoria do SUS: <a href="tel:136">136</a></strong>.</p>
+        <p class="confirmar">Este painel não mostra o estoque das farmácias credenciadas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VACINA E DENGUE -->
+  <section id="vacina-dengue" aria-labelledby="titulo-vacina">
+    <h2 id="titulo-vacina">Vacina e dengue</h2>
+    <p class="sub">Arboviroses da leitura direta de 29/12/2026 e vacina sem campanha aberta comprovada. Ligue para o seu posto antes de ir.</p>
+    <div class="duas">
+      <div class="cartao">
+        <h3>Vacina: o que foi validado em 29/12/2026</h3>
+        <p><strong>Nenhuma campanha municipal ou estadual aberta foi validada</strong> nas páginas abertas na leitura de 29/12/2026. Isso não quer dizer que não haja vacina: quer dizer que campanha aberta não foi comprovada ali.</p>
+        <ul class="simples">
+          <li>A <strong>multivacinação estadual terminou em 01/09/2026</strong>; segundo a nota oficial, as doses continuariam nas <strong>salas de vacina das UBS</strong>.</li>
+          <li>A campanha de <strong>influenza do Paraná (28/03 a 30/05/2026) está encerrada</strong>; a nota estadual indicava liberação para maiores de 6 meses — confirme a situação atual no seu posto.</li>
+          <li>No recesso, UBS têm expediente normal em 28, 29 e 30/12 e até 12h em 31/12. Leve documento e carteira de vacinação.</li>
+        </ul>
+        <p class="confirmar">Estoque da sala de vacina e cobertura vacinal da cidade não foram obtidos em fonte municipal limpa e recente — por isso não aparecem aqui como número.</p>
+      </div>
+      <div class="cartao">
+        <h3>Dengue, chikungunya e zika</h3>
+        <div class="numero-grande">374 casos de dengue no ano</div>
+        <p style="margin:8px 0 0">até a <strong>semana epidemiológica 48/2026</strong>, com <strong>alerta amarelo</strong> (InfoDengue, lido no navegador em 29/12/2026). No ano anterior, até a mesma semana, eram <strong>2.258</strong>.</p>
+        <ul class="simples">
+          <li>Semana 48: <strong>3 casos notificados e 3 estimados</strong>, incidência de 7,4 por 100 mil. Semana 47: 4 notificados. Semana 46: 10 notificados.</li>
+          <li><strong>Chikungunya:</strong> 3 casos no ano até a semana 48, zero na semana. <strong>Zika:</strong> 0 casos no recorte.</li>
+          <li><strong>Influenza e Covid:</strong> não apareceu recorte municipal utilizável nas páginas estaduais abertas. Isso é <strong>ausência de recorte público, não zero caso</strong>.</li>
+          <li>Leitura anterior deste painel citava a semana 50 (1 caso provável, 378 notificações). São <strong>semanas e leituras diferentes</strong> — não some os números. Vale a leitura direta mais recente, esta da semana 48, preliminar e sujeita a atraso de notificação, sem recorte por bairro.</li>
+        </ul>
+        <p class="confirmar">Febre alta, dor no corpo e dor atrás dos olhos: procure o posto. Sinais de alarme, como dor forte na barriga, vômito que não para ou sangramento: urgência, ligue 192. E elimine água parada em casa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOENÇAS -->
+  <section id="doencas" aria-labelledby="titulo-doencas">
+    <h2 id="titulo-doencas">Doenças acompanhadas em Jacarezinho</h2>
+    <p class="sub">Você pediu as doenças mais comuns da cidade. A resposta honesta: <strong>não existe ranking público comparável</strong> de “doença mais comum” em Jacarezinho — cada doença é contada num sistema, com período e critério diferentes. Então aqui entram só as doenças com <strong>dado público municipal validado e datado</strong>, sem inventar ordem. Sem diagnóstico: sinal de alerta é para procurar o posto, não para se tratar sozinho.</p>
+    <div class="duas">
+      <div class="cartao">
+        <h3>Dengue — o dado municipal mais completo hoje</h3>
+        <div class="numero-grande">374 casos no ano</div>
+        <p style="margin:8px 0 0">até a <strong>semana epidemiológica 48/2026</strong>, alerta amarelo (InfoDengue, lido em 29/12/2026). No ano anterior, até a mesma semana, eram 2.258. Detalhes na seção <a href="#vacina-dengue">Vacina e dengue</a>.</p>
+        <p><span class="rotulo-campo">Sinais comuns:</span> febre alta, dor no corpo e nas juntas, dor atrás dos olhos, manchas na pele.</p>
+        <p><span class="rotulo-campo">Sinais de alarme — urgência, ligue <a href="tel:192">192</a>:</span> dor forte na barriga, vômito que não para, sangramento, tontura ou desmaio, sonolência ou irritação fora do comum.</p>
+        <p><span class="rotulo-campo">Prevenção:</span> elimine água parada em casa — caixa d'água tampada, calha limpa, pratinho de planta sem água, garrafa e pneu guardados de cabeça para baixo.</p>
+      </div>
+      <div class="cartao">
+        <h3>Chikungunya e zika</h3>
+        <p><strong>Chikungunya:</strong> 3 casos no ano até a semana 48/2026, nenhum na semana. <strong>Zika:</strong> 0 casos no recorte (InfoDengue, leitura de 29/12/2026). As três doenças vêm do mesmo mosquito: a prevenção é a mesma da dengue.</p>
+        <p><span class="rotulo-campo">Quando procurar o posto:</span> febre com dor forte nas juntas (chikungunya) ou manchas vermelhas com coceira e olhos vermelhos (zika). Gestante com esses sinais deve procurar atendimento sem esperar.</p>
+        <h3 style="margin-top:22px">Gripe (influenza) e Covid</h3>
+        <p>Não apareceu <strong>recorte municipal utilizável</strong> nas páginas estaduais abertas em 29/12/2026. Isso é <strong>ausência de dado público da cidade, não zero caso</strong> — por isso nenhum número aparece aqui.</p>
+        <p><span class="rotulo-campo">Prevenção:</span> vacina quando houver campanha ou dose na sala de vacina do posto (confirme antes de ir), lavar as mãos, cobrir a tosse e, com sintomas, evitar contato com idosos, gestantes e bebês.</p>
+        <p><span class="rotulo-campo">Sinais de alarme — urgência, ligue <a href="tel:192">192</a>:</span> falta de ar, lábios roxos, confusão, febre que volta depois de melhorar.</p>
+      </div>
+    </div>
+    <div class="aviso">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a5b00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg></span>
+      <div>
+        <p><strong>Contexto da cidade, não ranking de doença:</strong> números agregados que circulam citando a base oficial — <strong>3.617 internações SUS de moradores em 2025</strong>, <strong>456 nascidos vivos em 2025</strong> (preliminar) e mortalidade infantil de <strong>17,54/mil em 2025</strong> — ainda aguardam extração direta da fonte e estão marcados <span class="tag">com ressalva</span> na seção <a href="#numeros">A saúde da cidade em números</a>. Eles ajudam a entender a cidade; não dizem qual doença é “a mais comum”.</p>
+        <p><strong>Regra simples:</strong> sintoma leve e recente, posto de saúde. Sinal de alarme, <a href="tel:192"><strong>192</strong></a>. Este painel não diagnostica ninguém e não mostra dado por bairro nem de paciente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DINHEIRO -->
+  <section id="dinheiro" aria-labelledby="titulo-dinheiro">
+    <h2 id="titulo-dinheiro">O dinheiro da saúde</h2>
+    <p class="sub">Repasse federal de 2026, despesa declarada de 2025 e totais de transparência — <strong>cada número com a sua fonte e o seu período</strong>. Não some números de sistemas diferentes.</p>
+    <div class="duas">
+      <div class="cartao">
+        <div class="numero-grande">R$ 70,3 milhões</div>
+        <p style="margin:8px 0 0"><strong>de despesa de saúde liquidada em 2025</strong> (R$ 70.284.908,83). “Liquidada” é serviço ou bem reconhecido como entregue; nem tudo tinha sido pago — o pago foi R$ 69.754.728,73. Dá cerca de <strong>R$ 1.693,90 por habitante no ano</strong> (estimativa de 41.493 habitantes em 2025).</p>
+        <div class="barras" aria-label="Despesa liquidada por área em 2025">
+          <div class="barra"><div class="rotulo"><span>Hospital e atendimento especializado</span><strong>R$ 35,5 mi · 50,5%</strong></div><div class="trilho"><div class="preenche" style="width:50.5%"></div></div></div>
+          <div class="barra verde"><div class="rotulo"><span>Atenção básica (postos)</span><strong>R$ 24,3 mi · 34,5%</strong></div><div class="trilho"><div class="preenche" style="width:34.5%"></div></div></div>
+          <div class="barra"><div class="rotulo"><span>Administração geral</span><strong>R$ 6,0 mi</strong></div><div class="trilho"><div class="preenche" style="width:8.5%"></div></div></div>
+          <div class="barra"><div class="rotulo"><span>Vigilância sanitária</span><strong>R$ 2,9 mi</strong></div><div class="trilho"><div class="preenche" style="width:4.1%"></div></div></div>
+          <div class="barra"><div class="rotulo"><span>Remédios e insumos (suporte terapêutico)</span><strong>R$ 1,1 mi</strong></div><div class="trilho"><div class="preenche" style="width:1.5%"></div></div></div>
+        </div>
+      </div>
+      <div class="cartao">
+        <div class="numero-grande">R$ 16,2 milhões</div>
+        <p style="margin:8px 0 0"><strong>vieram do SUS federal em 2025</strong> (R$ 16.175.534,03 declarados), principalmente para atenção primária (R$ 7,8 mi) e especializada (R$ 6,8 mi), além de vigilância (R$ 1,1 mi) e gestão.</p>
+        <p>O restante da despesa vem de recursos do próprio município e do estado. Este painel ainda <strong>não mostra o percentual da receita própria aplicado em saúde como número oficial</strong>, porque o valor que circula não fechou com os arquivos oficiais conferidos. Quando fechar, entra aqui com a conta aberta.</p>
+        <p class="confirmar">Fonte: arquivos oficiais do SIOPS, ano 2025, 6º bimestre, homologado em 02/03/2026. Declaratório; liquidada não é paga.</p>
+      </div>
+    </div>
+    <div class="duas" style="margin-top:14px">
+      <div class="cartao">
+        <div class="numero-grande">R$ 19,34 milhões</div>
+        <p style="margin:8px 0 0"><strong>repassados fundo a fundo pelo Fundo Nacional de Saúde em 2026</strong> (R$ 19.337.615,78; painel FNS/InvestSUS atualizado em 29/12/2026 às 08h41). É <strong>repasse</strong>, não despesa executada nem receita total da saúde.</p>
+        <div class="barras" aria-label="Repasses fundo a fundo 2026 por bloco">
+          <div class="barra verde"><div class="rotulo"><span>Atenção Primária</span><strong>R$ 10.130.838,63</strong></div><div class="trilho"><div class="preenche" style="width:52.4%"></div></div></div>
+          <div class="barra"><div class="rotulo"><span>Média e Alta Complexidade</span><strong>R$ 7.913.180,30</strong></div><div class="trilho"><div class="preenche" style="width:40.9%"></div></div></div>
+          <div class="barra"><div class="rotulo"><span>Vigilância em Saúde</span><strong>R$ 1.101.073,73</strong></div><div class="trilho"><div class="preenche" style="width:5.7%"></div></div></div>
+          <div class="barra"><div class="rotulo"><span>Gestão do SUS</span><strong>R$ 192.523,12</strong></div><div class="trilho"><div class="preenche" style="width:1%"></div></div></div>
+        </div>
+      </div>
+      <div class="cartao">
+        <h3>Portal da Transparência: cuidado com o total</h3>
+        <p>Com dados até <strong>16/12/2026</strong>, o Portal mostra “valores recebidos” de <strong>R$ 552.199.289,76</strong> para o Município e <strong>R$ 107.696.384,05</strong> para o Fundo Municipal de Saúde.</p>
+        <p><strong>A tela não mostra o período desses totais.</strong> Portanto, <strong>não é valor de 2026</strong>, não é manchete anual e <strong>os dois não podem ser somados</strong> — o Fundo faz parte do Município. Ficam aqui só como registro datado da leitura, para ninguém usar o número fora de contexto.</p>
+        <p class="confirmar">O percentual da receita própria aplicado em saúde (SIOPS) não carregou no navegador em 29/12/2026 e continua fora até leitura oficial direta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS DA CIDADE -->
+  <section id="numeros" aria-labelledby="titulo-numeros">
+    <h2 id="titulo-numeros">A saúde da cidade em números</h2>
+    <p class="sub">Números públicos e agregados — nenhum dado de paciente. Os marcados <span class="tag">com ressalva</span> vieram de fontes que citam a base oficial e ainda aguardam extração direta da fonte; servem para entender a cidade, não para decidir sozinho.</p>
+    <div class="grade-numeros">
+      <div class="cartao"><div class="num">40.375 habitantes</div><p>Censo 2022 do IBGE, densidade de 67,01 hab/km². O relatório de agentes usa 41.493 (estimativa DOU/2025): fonte e ano diferentes, por isso os números não batem.</p></div>
+      <div class="cartao"><div class="num">57 agentes · 78,99%</div><p>Agentes comunitários ativos e cobertura da população (32.775 pessoas cobertas), e-Gestor APS, competência outubro/2026.</p></div>
+      <div class="cartao"><div class="num">172 estabelecimentos</div><p>No CNES, por soma dos contadores lidos em 29/12/2026: 157 municipais, 12 estaduais e 3 de gestão dupla. A tela não traz uma competência única.</p></div>
+      <div class="cartao"><div class="num">456 <span class="tag">com ressalva</span></div><p>Nascidos vivos em 2025, número preliminar (SINASC/DATASUS via fonte que cita a base). Ano recente ainda pode mudar.</p></div>
+      <div class="cartao"><div class="num">17,54/mil <span class="tag">com ressalva</span></div><p>Mortalidade infantil em 2025 (IBGE, fonte SIM/SINASC). Cidade pequena oscila: poucos casos mudam a taxa. A média de 2023–2025, 13,3/mil, é mais honesta para comparar.</p></div>
+      <div class="cartao"><div class="num">3.617 <span class="tag">com ressalva</span></div><p>Internações SUS de moradores de Jacarezinho em 2025. Os hospitais da cidade fizeram 5.353 internações — Jacarezinho é polo regional e atende muita gente de fora.</p></div>
+      <div class="cartao"><div class="num">26 equipes <span class="tag">com ressalva</span></div><p>Equipes de atenção primária avaliadas no 2º quadrimestre de 2026: 12 de Saúde da Família, 3 de atenção primária e 11 de saúde bucal.</p></div>
+      <div class="cartao"><div class="num">~122 leitos <span class="tag">com ressalva</span></div><p>Leitos de internação cadastrados (121 SUS, incluindo 10 de UTI), competência de 10/2026. Leito cadastrado não é leito livre.</p></div>
+      <div class="cartao"><div class="num">96,1% <span class="tag">com ressalva</span></div><p>Da população com água tratada; coleta de esgoto de 92,3% e tratamento de 78,7% (SINISA 2025 via fonte que cita a base, prestador Sanepar).</p></div>
+      <div class="cartao"><div class="num">9 UBS · 58 agentes</div><p>Era a rede no Plano Municipal de Saúde 2022–2025 (dado histórico do plano, não é o número de hoje): 9 UBS, 10 equipes de Saúde da Família e 58 agentes comunitários na zona urbana.</p></div>
+    </div>
+    <div class="aviso">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a5b00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg></span>
+      <p><strong>O que este painel ainda não mostra — e por quê:</strong> estoque de remédio por posto (a página oficial só mostra saldo geral e o almoxarifado central), histórico de falta de remédio (ainda não há série de consultas), cobertura vacinal da cidade e percentual oficial aplicado em saúde (números não fecharam na fonte), total da fila (não aberto para proteger dado pessoal) e qualquer dado de paciente, visita ou prontuário, protegido por lei (LGPD). Quando uma fonte oficial publicar isso de forma aberta e datada, entra aqui.</p>
+    </div>
+  </section>
+
+  <!-- DIREITOS -->
+  <section id="direitos" aria-labelledby="titulo-direitos">
+    <h2 id="titulo-direitos">Você tem direito. Veja como pedir</h2>
+    <p class="sub">Muita gente sofre porque não sabe que o direito existe nem como providenciar. Toque num cartão e veja <strong>o que é, quem pode, documentos, onde ir, o passo a passo e o que fazer se negarem ou demorar</strong>. Validado em leitura pública em <strong>29/12/2026</strong>; onde o caminho local não foi confirmado, o cartão diz isso — sem inventar fluxo.</p>
+
+    <div class="aviso" style="margin:0 0 18px">
+      <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a5b00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg></span>
+      <p><strong>Base para quase tudo:</strong> Secretaria Municipal de Saúde, <strong>Rua Paraná, 628, Centro</strong>, segunda a sexta, <strong>8h–11h30 e 13h–17h</strong> (mesmo horário das UBS na Carta de Serviços). <strong>Telefone divergente:</strong> a Carta de Serviços mostra <strong>(43) 3911-3065</strong> e a página inicial da Prefeitura mostra <strong>(43) 3911-3059</strong> para a Saúde. Se um não atender, tente o outro e confirme antes de se deslocar. A página de UBS pode estar parcialmente desatualizada — ainda cita “UBS sentinela Covid-19”.</p>
+    </div>
+
+    <div class="direitos">
+
+      <details class="direito">
+        <summary>Remédio faltou ou foi negado <span class="tag">com ressalva</span></summary>
+        <p class="teaser">Não saia sem resposta: pergunte quando volta, onde mais tem e peça para registrarem a falta.</p>
+        <div class="corpo">
+          <p><span class="rotulo-campo">O que é:</span> a Farmácia Municipal entrega remédio com receita. Remédio de <strong>alto custo</strong>, segundo documento municipal, só na Farmácia Centro/Secretaria. Se faltar no posto, o mesmo remédio pode estar de graça na <a href="#farmacia-popular">Farmácia Popular</a>.</p>
+          <p><span class="rotulo-campo">Documentos:</span> receita, Cartão SUS e RG. Na Farmácia Popular: documento com foto e CPF, e receita do SUS ou de médico particular (vale até 180 dias na maioria dos itens; 365 dias para anticoncepcionais). Fralda geriátrica: 60 anos ou mais, ou pessoa com deficiência, com prescrição.</p>
+          <p><span class="rotulo-campo">Onde ir:</span> farmácia do seu posto ou Farmácia Municipal, Rua Paraná, 478, Centro, 8h–11h30 e 13h–17h. Telefone em documento municipal possivelmente de 2021: (43) 3525-6054 — confirme se continua o mesmo.</p>
+          <p><span class="rotulo-campo">Passo a passo:</span></p>
+          <ol>
+            <li>Leve receita, Cartão SUS e RG/CPF.</li>
+            <li>Se faltar, pergunte a <strong>previsão de volta</strong> e se tem em <strong>outra unidade ou na Farmácia Popular</strong>.</li>
+            <li>Peça para <strong>registrarem a falta</strong> e anote data, local, nome de quem atendeu e protocolo, se houver. Atenção: não foi confirmada uma norma que obrigue a entregar “comprovante de falta” — é um pedido prático seu, não uma promessa legal.</li>
+          </ol>
+          <p><span class="rotulo-campo">Se negarem sem explicação:</span> registre na Ouvidoria da Saúde, <a href="tel:+554339113041">(43) 3911-3041</a>, ou no Disque Saúde <a href="tel:136">136</a>, e guarde o protocolo. Não troque a dose nem pare o tratamento por conta própria.</p>
+          <p class="fonte-cartao">Fontes: documento municipal de atendimento nas farmácias (possivelmente de 2021, a confirmar) e Ministério da Saúde, Farmácia Popular gratuita desde 14/02/2025. Leitura de 29/12/2026.</p>
+        </div>
+      </details>
+
+      <details class="direito">
+        <summary>Minha fila do SUS <span class="tag">com ressalva</span></summary>
+        <p class="teaser">Fila não é só ordem de chegada: caso grave pode passar na frente. Mantenha o telefone atualizado.</p>
+        <div class="corpo">
+          <p><span class="rotulo-campo">O que é:</span> a Prefeitura mantém a consulta oficial <a href="#fila">“Lista de Espera SUS”</a>. A regulação organiza o acesso por <strong>gravidade e protocolo</strong>, não só pela ordem de chegada.</p>
+          <p><span class="rotulo-campo">Documentos:</span> CPF ou Cartão SUS, só na página oficial. Guarde o encaminhamento e o protocolo que o posto entregar.</p>
+          <p><span class="rotulo-campo">Passo a passo:</span></p>
+          <ol>
+            <li>Consulte só pelo link oficial da Prefeitura (seção <a href="#fila">Minha fila do SUS</a>).</li>
+            <li>Mudou de telefone ou endereço? <strong>Atualize no posto e no Cartão SUS</strong> — é assim que a Saúde consegue te chamar.</li>
+            <li>Ninguém chamou, ou você piorou? Volte ao posto, peça <strong>revisão do encaminhamento</strong> e registre a demora na ouvidoria, com protocolo.</li>
+          </ol>
+          <p><span class="rotulo-campo">Ressalva:</span> como consultar a posição individual e como pedir comprovante de entrada na fila <strong>não foram confirmados</strong> em página pública local. Este painel não abre a fila completa, para não expor dado pessoal.</p>
+          <p class="fonte-cartao">Fontes: página inicial e Carta de Serviços da Prefeitura; Ministério da Saúde, regulação do acesso. Leitura de 29/12/2026.</p>
+        </div>
+      </details>
+
+      <details class="direito">
+        <summary>Tratamento fora de Jacarezinho (TFD) <span class="tag">fluxo local não confirmado</span></summary>
+        <p class="teaser">Transporte, acompanhante e ajuda de custo precisam de pedido antes da viagem. Pergunte antes.</p>
+        <div class="corpo">
+          <p><span class="rotulo-campo">O que é:</span> quando o tratamento não existe em Jacarezinho e você é encaminhado pelo SUS para outra cidade, pode existir ajuda com <strong>transporte, acompanhante e custo da viagem</strong> (TFD — Tratamento Fora do Domicílio).</p>
+          <p><span class="rotulo-campo">Ressalva importante:</span> o <strong>fluxo local atual não foi confirmado</strong> em página oficial — não há página cidadã com documentos, prazo, onde protocolar ou regra de acompanhante. O manual estadual localizado é antigo (2007) e valores antigos não são publicados aqui.</p>
+          <p><span class="rotulo-campo">Onde ir:</span> Secretaria de Saúde (Rua Paraná, 628) ou seu posto, <strong>antes da viagem</strong>.</p>
+          <p><span class="rotulo-campo">Leve:</span> encaminhamento, exames, Cartão SUS, RG/CPF, comprovante de endereço e a data do atendimento fora.</p>
+          <p><span class="rotulo-campo">Passo a passo:</span></p>
+          <ol>
+            <li>Peça <strong>por escrito o que falta</strong> e o <strong>protocolo</strong> do pedido.</li>
+            <li>Se negarem, peça o <strong>motivo</strong> e registre na ouvidoria: <a href="tel:+554339113041">(43) 3911-3041</a> ou <a href="tel:136">136</a>.</li>
+          </ol>
+          <p class="fonte-cartao">Fontes: Carta de Serviços da Secretaria e manual estadual de TFD de 2007 (antigo). Leitura de 29/12/2026. Confirmar o fluxo atual na Secretaria antes de contar com ele.</p>
+        </div>
+      </details>
+
+      <details class="direito">
+        <summary>Exame, especialista e cirurgia <span class="tag">com ressalva</span></summary>
+        <p class="teaser">Começa no posto. Guarde o encaminhamento; se piorar, volte — a prioridade pode mudar.</p>
+        <div class="corpo">
+          <p><span class="rotulo-campo">O que é:</span> consulta com especialista, exame e cirurgia pelo SUS começam na <strong>atenção primária (seu posto)</strong>, que encaminha. A regulação prioriza por risco e protocolo.</p>
+          <p><span class="rotulo-campo">Documentos:</span> Cartão SUS e documento com foto. Guarde <strong>cópia ou foto do encaminhamento e do protocolo</strong>.</p>
+          <p><span class="rotulo-campo">Passo a passo:</span></p>
+          <ol>
+            <li>Passe no posto e peça o encaminhamento.</li>
+            <li>Perdeu o papel? Peça <strong>segunda via no posto onde foi feito</strong> — esse fluxo local não foi confirmado em página oficial.</li>
+            <li>Piorou ou demorou demais? Volte ao posto para <strong>reavaliação</strong> e registre na ouvidoria, com protocolo.</li>
+          </ol>
+          <p><span class="rotulo-campo">Resultado de exame:</span> a página inicial da Prefeitura tem link oficial “Resultado de Exames”. Use só o link a partir do site da Prefeitura.</p>
+          <p class="fonte-cartao">Fontes: Ministério da Saúde, atenção primária e regulação do acesso; página inicial da Prefeitura. Leitura de 29/12/2026.</p>
+        </div>
+      </details>
+
+      <details class="direito">
+        <summary>Dentista, saúde mental e CAPS <span class="tag">com ressalva</span></summary>
+        <p class="teaser">Dor de dente e saúde mental começam no posto. CAPS é para casos mais graves e contínuos.</p>
+        <div class="corpo">
+          <p><span class="rotulo-campo">O que é:</span> saúde bucal e saúde mental também começam no <strong>posto</strong>, que encaminha quando precisa — inclusive para o CEO (especialidades odontológicas) e para o CAPS.</p>
+          <p><span class="rotulo-campo">Onde ir:</span></p>
+          <ul>
+            <li><strong>CAPS II</strong> (saúde mental) — Rua Dr. Heraclio Gomes, 468, Centro · <a href="tel:+554335258213">(43) 3525-8213</a></li>
+            <li><strong>CAPS AD</strong> (álcool e outras drogas) — Rua dos Expedicionários, 1261, Centro · <a href="tel:+554335111800">(43) 3511-1800</a></li>
+          </ul>
+          <p><span class="rotulo-campo">Passo a passo:</span> dor de dente ou sofrimento mental leve a moderado, comece no posto. Caso grave e contínuo, ligue para o CAPS ou o posto e confirme o acolhimento antes de ir.</p>
+          <p><span class="rotulo-campo">Emergência:</span> risco para si ou para outros, ligue <a href="tel:192"><strong>192</strong></a> (e <a href="tel:190">190</a> se houver risco de violência).</p>
+          <p><span class="rotulo-campo">Ressalva:</span> quais postos têm dentista, o horário de acolhimento do CAPS e se ele aceita procura direta em todos os casos <strong>não foram confirmados</strong>.</p>
+          <p class="fonte-cartao">Fontes: lista estadual da 19ª Regional de Saúde e Ministério da Saúde, atenção primária. Leitura de 29/12/2026.</p>
+        </div>
+      </details>
+
+      <details class="direito">
+        <summary>Vacina atrasada e carteira <span class="tag ok">validado</span></summary>
+        <p class="teaser">Vacina atrasada tem conserto: vá ao posto mesmo sem cartão e peça para atualizar a carteira.</p>
+        <div class="corpo">
+          <p><span class="rotulo-campo">O que é:</span> vacinação no SUS é <strong>gratuita</strong>. Mesmo <strong>sem o cartão</strong>, a pessoa pode se vacinar. A segunda via da carteira se pede no posto onde vacinou.</p>
+          <p><span class="rotulo-campo">Documentos:</span> documento de identificação (ou certidão da criança) e a carteira de vacinação, se tiver.</p>
+          <p><span class="rotulo-campo">Onde ir:</span> seu posto de referência. A página inicial da Prefeitura tem link “Agenda de Vacinas”, mas <strong>sala e horário de vacina por posto não foram confirmados</strong> — ligue antes. Veja também a seção <a href="#vacina-dengue">Vacina e dengue</a>.</p>
+          <p><span class="rotulo-campo">Passo a passo:</span></p>
+          <ol>
+            <li>Vá ao posto com documento e carteira, se tiver.</li>
+            <li>Peça a <strong>conferência e atualização</strong> das doses atrasadas.</li>
+            <li>Perdeu a carteira? Peça a <strong>segunda via onde vacinou</strong>.</li>
+          </ol>
+          <p class="fonte-cartao">Fontes: Ministério da Saúde, vacinação; página inicial da Prefeitura. Leitura de 29/12/2026.</p>
+        </div>
+      </details>
+
+      <details class="direito">
+        <summary>Agente comunitário de saúde <span class="tag">com ressalva</span></summary>
+        <p class="teaser">Ele conhece o bairro e visita as famílias. Para saber o seu, pergunte no posto da sua área.</p>
+        <div class="corpo">
+          <p><span class="rotulo-campo">O que ele faz:</span> faz parte da equipe de Saúde da Família, <strong>visita as casas, orienta, acompanha as famílias</strong> e ajuda na ligação com o posto. Jacarezinho tinha <strong>57 agentes ativos</strong> em outubro/2026, cobrindo 78,99% da população.</p>
+          <p><span class="rotulo-campo">O que ele não faz:</span> não substitui médico nem enfermeiro, <strong>não receita remédio</strong> e não resolve urgência. Urgência é posto ou <a href="tel:192">192</a> — não espere a visita.</p>
+          <p><span class="rotulo-campo">Como pedir visita:</span> no posto mais próximo, pergunte <strong>qual equipe cobre a sua rua</strong>, quem é o agente e como pedir a visita. Deixe seu telefone atualizado.</p>
+          <p><span class="rotulo-campo">Ressalva:</span> não foi encontrado mapa público “endereço → equipe/agente”. A cobertura por rua não é publicada.</p>
+          <p class="fonte-cartao">Fontes: Ministério da Saúde, atenção primária; e-Gestor APS, outubro/2026. Leitura de 29/12/2026.</p>
+        </div>
+      </details>
+
+      <details class="direito">
+        <summary>Cartão SUS, cadastro e mudança <span class="tag ok">validado</span></summary>
+        <p class="teaser">Mudou de casa ou de telefone? Atualize no posto. É assim que a Saúde consegue te chamar.</p>
+        <div class="corpo">
+          <p><span class="rotulo-campo">O que é:</span> o Cartão SUS identifica você no sistema. Fazer e atualizar é no <strong>posto</strong>. Atendimento de urgência <strong>não deve depender</strong> de estar com o cartão na mão.</p>
+          <p><span class="rotulo-campo">Documentos:</span> RG, CPF, certidão de nascimento ou casamento quando aplicável e <strong>comprovante de residência</strong>. O documento local que lista isso é antigo — confirme a lista no posto.</p>
+          <p><span class="rotulo-campo">Passo a passo:</span></p>
+          <ol>
+            <li>Vá ao posto com os documentos e o comprovante novo.</li>
+            <li>Peça para conferir <strong>nome, endereço e telefone</strong>.</li>
+            <li>Guarde o número do cartão (foto no celular ajuda).</li>
+          </ol>
+          <p><span class="rotulo-campo">Por que importa:</span> telefone ou endereço velho faz você <strong>perder chamada de fila, visita do agente e aviso de remédio</strong>.</p>
+          <p class="fonte-cartao">Fontes: documento municipal do Cartão SUS (antigo, a confirmar) e Ministério da Saúde. Leitura de 29/12/2026.</p>
+        </div>
+      </details>
+
+      <details class="direito">
+        <summary>Ouvidoria: reclamar e denunciar <span class="tag ok">validado</span></summary>
+        <p class="teaser">Falta de remédio, mau atendimento ou demora: registre e anote o protocolo.</p>
+        <div class="corpo">
+          <p><span class="rotulo-campo">Canais oficiais:</span></p>
+          <ul>
+            <li><strong>Ouvidoria da Saúde de Jacarezinho:</strong> <a href="tel:+554339113041">(43) 3911-3041</a></li>
+            <li><strong>Ouvidoria da Secretaria de Estado da Saúde (SESA/PR):</strong> <a href="tel:08006444414">0800 644 4414</a>, segunda a sexta, 8h–12h e 13h–17h. Serviço municipal? Procure primeiro a ouvidoria do município.</li>
+            <li><strong>Disque Saúde:</strong> <a href="tel:136">136</a>, segunda a sexta, 8h–20h, e sábado, 8h–18h.</li>
+          </ul>
+          <p><span class="rotulo-campo">Texto pronto</span> — copie, preencha e use na ligação ou no registro:</p>
+          <div class="texto-pronto" id="textoOuvidoria">Data: __/__/____. Local: ____. O que aconteceu: ____. Quem atendeu (se souber): ____. O que eu peço: ____. Meu telefone: ____. Protocolo anotado: ____.</div>
+          <button class="btn-copiar" type="button" data-copiar="textoOuvidoria">Copiar o texto pronto</button>
+          <p><span class="rotulo-campo">Foco de dengue:</span> canal municipal específico <strong>não foi confirmado</strong>. Relate na ouvidoria ou na Secretaria e peça <strong>protocolo e encaminhamento à vigilância</strong>.</p>
+          <p class="fonte-cartao">Fontes: documento municipal da Ouvidoria da Saúde, SESA/PR e Disque Saúde 136. Leitura de 29/12/2026. A página da Ouvidoria municipal abriu em branco nessa leitura — por telefone o canal consta em documento oficial.</p>
+        </div>
+      </details>
+
+      <details class="direito">
+        <summary>Direitos do paciente que pouca gente conhece <span class="tag ok">validado</span></summary>
+        <p class="teaser">Explicação clara, acompanhante, ver o prontuário e reclamar sem medo são direitos seus.</p>
+        <div class="corpo">
+          <p><span class="rotulo-campo">O que é:</span> a <strong>Lei nº 15.378/2026, Estatuto dos Direitos do Paciente</strong>, garante, entre outros:</p>
+          <ul>
+            <li><strong>Informação clara</strong> sobre seu estado e tratamento, e <strong>consentimento</strong> antes de procedimentos;</li>
+            <li><strong>Acompanhante</strong> durante o atendimento;</li>
+            <li><strong>Privacidade</strong> dos seus dados de saúde;</li>
+            <li><strong>Acesso ao seu prontuário e cópia gratuita</strong> pedida por você, o paciente;</li>
+            <li><strong>Reclamar sem retaliação</strong> e ser atendido com respeito e humanização.</li>
+          </ul>
+          <p><span class="rotulo-campo">Prioridade legal:</span> pessoas com deficiência, idosos com 65 anos ou mais, gestantes, lactantes e pessoas com criança de colo, entre outros previstos em lei, têm prioridade no atendimento. Isso <strong>não elimina a triagem clínica</strong>: caso grave continua passando na frente por gravidade.</p>
+          <p><span class="rotulo-campo">Receita:</span> na Farmácia Popular, vale até <strong>180 dias</strong> na maioria dos itens e <strong>365 dias</strong> para anticoncepcionais. Remédio controlado tem regra própria.</p>
+          <p><span class="rotulo-campo">Se negarem:</span> peça o motivo, anote data, local e quem atendeu, e registre na ouvidoria: <a href="tel:+554339113041">(43) 3911-3041</a> ou <a href="tel:136">136</a>. Guarde o protocolo.</p>
+          <p class="fonte-cartao">Fontes: Lei nº 15.378/2026 e Lei nº 10.048/2000 (Planalto); Ministério da Saúde, Farmácia Popular. Leitura de 29/12/2026.</p>
+        </div>
+      </details>
+
+      <details class="direito">
+        <summary>Consta, mas ainda sem caminho claro <span class="tag">parcial</span></summary>
+        <p class="teaser">Serviço que existe no papel, mas sem endereço, horário ou passo a passo cidadão confirmado.</p>
+        <div class="corpo">
+          <p><span class="rotulo-campo">Constam em documentos municipais de 2025</span>, sem fluxo cidadão suficiente para publicar endereço, horário e como pedir: <strong>Centro de Pediatria, Casa Rosa (saúde da mulher) e Casa do Autista</strong>. <strong>Laboratório municipal e Vigilância Sanitária</strong> aparecem em atos e contratos, sem página cidadã clara de endereço, telefone e horário.</p>
+          <p><span class="rotulo-campo">Também constam na Carta de Serviços:</span> protocolo de atendimento e encaminhamento em caso de <strong>violência sexual</strong>; e, para <strong>mordida, morcego ou animal doente</strong>, procure o posto ou a Secretaria no mesmo dia.</p>
+          <p><span class="rotulo-campo">Ainda não entram neste painel</span>, por falta de fonte oficial pública suficiente: zoonoses como serviço cidadão local, oxigênio domiciliar, prótese e órtese, insumos além da fralda da Farmácia Popular e programas locais de saúde do homem, do idoso, da gestante, da criança e da pessoa com deficiência com porta e telefone próprios.</p>
+          <p><span class="rotulo-campo">Texto seguro:</span> pergunte no posto ou na Secretaria, <strong>peça protocolo do pedido</strong> e não compre nem pague nada sem orientação.</p>
+          <p class="fonte-cartao">Fontes: Carta de Serviços da Secretaria e documentos municipais de 2025. Leitura de 29/12/2026.</p>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- CANAIS -->
+  <section id="canais" aria-labelledby="titulo-canais">
+    <h2 id="titulo-canais">Falar com a Saúde</h2>
+    <p class="sub">Canais oficiais do município. Se algo aqui estiver desatualizado, avise a Secretaria — e confira sempre no site da Prefeitura.</p>
+    <div class="duas">
+      <div class="cartao canal">
+        <h3>Secretaria Municipal de Saúde</h3>
+        <p>Rua Paraná, 628, Centro — segunda a sexta, 8h–11h30 e 13h–17h (Carta de Serviços). Telefone divergente: a Carta mostra <strong>(43) 3911-3065</strong> e a página inicial da Prefeitura mostra <strong>(43) 3911-3059</strong> para a Saúde — se um não atender, tente o outro.<br><a href="mailto:saude@jacarezinho.pr.gov.br">saude@jacarezinho.pr.gov.br</a></p>
+        <p class="confirmar"><strong>Divergência declarada:</strong> a home da Prefeitura mostra outro endereço, Rua Coronel Baptista, 335, e WhatsApp (43) 3911-3023. Confirme por telefone antes de se deslocar. No recesso, expediente normal em 28, 29 e 30/12 e até 12h em 31/12.</p>
+        <a class="btn" href="tel:+554339113059">Ligar: (43) 3911-3059</a>
+      </div>
+      <div class="cartao canal">
+        <h3>Farmácia Municipal</h3>
+        <p>Rua Paraná, 478, Centro<br><a href="mailto:farmacia@jacarezinho.pr.gov.br">farmacia@jacarezinho.pr.gov.br</a></p>
+        <a class="btn secundario" href="tel:+554335256054">Ligar: (43) 3525-6054</a>
+        <span class="confirmar">Telefone e horário de documento oficial antigo — a confirmar se continuam os mesmos.</span>
+      </div>
+      <div class="cartao canal">
+        <h3>Ouvidoria da Saúde</h3>
+        <p>Para reclamação, pedido de informação ou sugestão sobre o atendimento.<br><a href="mailto:ouvidor_saude@jacarezinho.pr.gov.br">ouvidor_saude@jacarezinho.pr.gov.br</a></p>
+        <a class="btn secundario" href="tel:+554339113041">Ligar: (43) 3911-3041</a>
+        <span class="confirmar">Contato local de documento oficial antigo, a confirmar. A página da Ouvidoria municipal <strong>abriu em branco em 29/12/2026 às 13h41</strong> — canal não validado por essa rota. O canal nacional é a Ouvidoria do SUS: <a href="tel:136"><strong>136</strong></a>.</span>
+      </div>
+      <div class="cartao canal">
+        <h3>Consultas oficiais da Prefeitura</h3>
+        <p>Saldo de remédio e posição na fila, direto nas páginas oficiais, sem passar por este painel.</p>
+        <a class="btn" href="https://jacarezinho.celk.com.br/consulta-medicamento" target="_blank" rel="noopener">Consulta oficial de medicamentos</a>
+        <a class="btn secundario" href="https://jacarezinho.celk.com.br/lista-publica" target="_blank" rel="noopener">Lista de Espera SUS oficial</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FONTES -->
+  <section id="fontes" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes">De onde vêm os dados</h2>
+    <p class="sub">Tudo aqui vem de fonte pública. A validação ampla foi lida no navegador em <strong>29/12/2026, das 13h32 às 13h42</strong>. Se um dado mudar na fonte, o certo é valer a fonte.</p>
+    <div class="cartao">
+      <table class="tabela">
+        <thead><tr><th>O quê</th><th>Fonte oficial</th><th>Conferido em</th><th>Limitação</th></tr></thead>
+        <tbody>
+          <tr><td>Saldo de remédio (relido às 13h42)</td><td><a href="https://jacarezinho.celk.com.br/consulta-medicamento" target="_blank" rel="noopener">Consulta de medicamentos da Prefeitura</a></td><td>29/12/2026 às 13h42 e madrugada de 29/12, ~0h30</td><td>Saldo geral, sem posto na lista e sem data/hora da fonte; muda durante o dia. Não há link direto para cada remédio.</td></tr>
+          <tr><td>Postos, endereço e telefone</td><td><a href="https://www.jacarezinho.pr.gov.br/pagina/1627_Unidades-Basicas-de-Saude-UBS.html" target="_blank" rel="noopener">Página de UBS da Prefeitura</a> × cadastro CNES</td><td>29/12/2026</td><td>Prefeitura lista 10, CNES tem 11; endereço, telefone e horário divergem em algumas unidades.</td></tr>
+          <tr><td>Secretaria, horário e serviços</td><td><a href="https://jacarezinho.pr.gov.br/pagina/1776_Carta-de-ServicosSecretaria-de-Saude.html" target="_blank" rel="noopener">Carta de Serviços da Secretaria de Saúde</a></td><td>29/12/2026</td><td>Telefone da Farmácia Municipal e da Ouvidoria local vêm de documento antigo, a confirmar.</td></tr>
+          <tr><td>Equipes e agentes comunitários</td><td><a href="https://dadosabertos.saude.gov.br/dataset?tags=CNES" target="_blank" rel="noopener">CNES/DataSUS — Dados Abertos do SUS</a></td><td>Espelhos do cadastro de ~10/2026</td><td>Contagem de vínculos, sem nomes; cadastro mensal defasado, não é escala do dia.</td></tr>
+          <tr><td>Farmácia Popular: remédios gratuitos</td><td><a href="https://www.gov.br/saude/pt-br/assuntos/noticias/2025/fevereiro/farmacia-popular-beneficiou-mais-de-24-milhoes-de-brasileiros-em-2024-maior-numero-da-serie-historica" target="_blank" rel="noopener">Ministério da Saúde — elenco oficial</a></td><td>Elenco atualizado em 31/08/2026; gratuidade desde 14/02/2025</td><td>Estar no elenco não garante estoque na loja nem marca específica.</td></tr>
+          <tr><td>Farmácia Popular: 9 credenciadas ativas</td><td><a href="https://infoms.saude.gov.br/extensions/SEIDIGI_DEMAS_PFPB_ENDERECOS/index.html" target="_blank" rel="noopener">Painel oficial do Ministério da Saúde</a></td><td>Atualizado em 29/12/2026 às 07h25; dados até 28/12/2026</td><td>Confirma credenciamento, não estoque no balcão.</td></tr>
+          <tr><td>Fila do SUS</td><td><a href="https://jacarezinho.celk.com.br/lista-publica" target="_blank" rel="noopener">Lista de Espera oficial da Prefeitura</a></td><td>29/12/2026</td><td>Consulta pessoal por CPF/CNS só no site oficial. Número total da fila não foi aberto.</td></tr>
+          <tr><td>Vacina</td><td>Páginas oficiais municipal/estadual abertas em 29/12/2026</td><td>Leitura de 29/12/2026, 13h32–13h42</td><td>Nenhuma campanha aberta validada; multivacinação estadual terminou em 01/09/2026 e influenza PR encerrou em 30/05/2026. Sem cobertura vacinal municipal limpa.</td></tr>
+          <tr><td>Dengue, chikungunya e zika</td><td>InfoDengue (Fiocruz/FGV)</td><td>Semana epidemiológica 48/2026, lido em 29/12/2026</td><td>Preliminar, com atraso de notificação; sem recorte por bairro. Influenza/Covid sem recorte municipal utilizável nas páginas estaduais — ausência de recorte, não zero.</td></tr>
+          <tr><td>Repasse federal 2026</td><td>Fundo Nacional de Saúde / InvestSUS</td><td>Painel atualizado em 29/12/2026 às 08h41</td><td>Repasse fundo a fundo; não é despesa executada nem receita total.</td></tr>
+          <tr><td>Valores recebidos (transparência)</td><td>Portal da Transparência</td><td>Dados até 16/12/2026</td><td>Tela sem período dos totais: não é 2026 e Município + Fundo não se somam.</td></tr>
+          <tr><td>Agentes comunitários e cobertura</td><td>e-Gestor APS</td><td>Competência outubro/2026</td><td>População usada de 41.493 (estimativa DOU/2025), diferente do Censo 2022 (40.375).</td></tr>
+          <tr><td>Estabelecimentos de saúde</td><td>CNES</td><td>Leitura de 29/12/2026</td><td>172 por soma dos contadores (157+12+3), sem competência única na tela.</td></tr>
+          <tr><td>Dinheiro da saúde 2025</td><td><a href="https://portalfns.saude.gov.br/siops/siops-downloads/" target="_blank" rel="noopener">SIOPS / Fundo Nacional de Saúde</a></td><td>Ano 2025, homologado em 02/03/2026</td><td>Declaratório; liquidada não é paga. Percentual não carregou no navegador em 29/12/2026 e segue fora.</td></tr>
+          <tr><td>Recesso</td><td><a href="https://jacarezinho.pr.gov.br/noticiasView/33439_AVISO-DE-RECESSO-DE-FIM-DE-ANO.html" target="_blank" rel="noopener">Aviso oficial da Prefeitura de 18/12/2026</a></td><td>21/12/2026 a 03/01/2027, retorno 04/01 (Decreto 11.625/2026)</td><td>Saúde com expediente normal em 21–23 e 28–30/12; 24 e 31/12 até 12h.</td></tr>
+          <tr><td>População e números com ressalva</td><td><a href="https://www.ibge.gov.br/cidades-e-estados/pr/jacarezinho.html" target="_blank" rel="noopener">IBGE — Jacarezinho</a> e bases SINASC/SIM/SIH/CNES/SINISA via fontes que as citam</td><td>Censo 2022; estimativa 2026; demais 2025–2026</td><td>Aguardando extração direta da fonte oficial; anos recentes são preliminares.</td></tr>
+          <tr><td>Direitos e serviços locais (“Você tem direito”)</td><td>Carta de Serviços da Secretaria, documentos municipais, lista estadual da 19ª Regional, SESA/PR, Ministério da Saúde e Lei nº 15.378/2026</td><td>Leitura pública de 29/12/2026</td><td>Telefone da Secretaria diverge (3911-3065 × 3911-3059); fluxo do TFD, dentista/sala de vacina por posto, mapa de agentes por rua e fluxo de Pediatria/Casa Rosa/laboratório/vigilância não confirmados. Documento da farmácia possivelmente de 2021.</td></tr>
+          <tr><td>Doenças acompanhadas</td><td>InfoDengue (dengue, chikungunya, zika); páginas estaduais para influenza/Covid</td><td>Semana epidemiológica 48/2026, lido em 29/12/2026</td><td>Sem ranking comparável de “doença mais comum”. Influenza/Covid sem recorte municipal utilizável — ausência de dado, não zero caso.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details>
+      <summary>O que ainda não foi verificado</summary>
+      <ul>
+        <li>Bloqueios da leitura de 29/12/2026: percentual do SIOPS não carregou, Ouvidoria municipal abriu em branco às 13h41, Portal da Transparência sem período nos totais e SESA sem recorte municipal recente de influenza/Covid.</li>
+        <li>Qual posto atende cada bairro não é publicado pela Prefeitura; horários reais e telefones divergentes não foram testados por ligação.</li>
+        <li>Cobertura vacinal da cidade e estoque da sala de vacina não foram verificados; nenhuma campanha de vacina aberta foi validada nas páginas abertas.</li>
+        <li>A fila completa não foi aberta, de propósito, para não expor dado pessoal; o número total e a data de atualização são desconhecidos.</li>
+        <li>O percentual da receita própria aplicado em saúde, o fluxo local do TFD, o canal direto da Vigilância Sanitária e o endereço/telefone atuais do CAPS II, da Farmácia Municipal e da Ouvidoria local não foram confirmados.</li>
+        <li>Nascimentos, internações, equipes, leitos e saneamento vieram de fontes que citam a base oficial e aguardam extração direta.</li>
+        <li><strong>Confirmar com a Secretaria antes de divulgar como definitivo:</strong> telefone correto da Saúde (3911-3065 × 3911-3059), telefone e horário atuais da Farmácia Municipal, fluxo atual do TFD/transporte/acompanhante, quais postos têm dentista e sala de vacina, mapa de agentes comunitários por rua e endereços/horários de Centro de Pediatria, Casa Rosa, laboratório e Vigilância Sanitária.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Como o painel busca os dados (parte técnica, em resumo)</summary>
+      <ul>
+        <li><strong>Remédio:</strong> a página oficial não tem link direto por remédio nem endereço público documentado para o painel buscar sozinho. Por isso a busca aqui usa um catálogo local pequeno, com o último saldo conferido e a data/hora, e o botão leva à consulta oficial para a confirmação final.</li>
+        <li><strong>Leitura ampla de 29/12/2026, 13h32–13h42:</strong> Portal da Transparência, FNS/InvestSUS, CNES, e-Gestor APS, Farmácia Popular, InfoDengue, IBGE, Prefeitura e consulta municipal de medicamentos responderam; SIOPS (percentual) e Ouvidoria municipal bloquearam.</li>
+        <li><strong>Fontes do Ministério que falharam desta rota em 29/12/2026:</strong> algumas consultas automáticas do Ministério da Saúde não responderam nas tentativas daquele dia. Isso não prova queda geral do serviço; prova que o painel não pode depender de chamada ao vivo. Por isso ele guarda a <strong>última coleta boa, com data</strong>, e mostra aviso quando o dado envelhece — nunca inventa número nem transforma falha em zero.</li>
+        <li><strong>Postos e equipes:</strong> cadastro CNES é arquivo mensal; a atualização certa é baixar, filtrar Jacarezinho, contar vínculos por ocupação e descartar qualquer identificador. Nome de profissional, paciente e prontuário nunca entram.</li>
+        <li><strong>Sistemas restritos</strong> (prontuário da atenção primária, rede nacional de dados de saúde e estoque farmacêutico nacional) são só para município e estabelecimento credenciado e não servem para painel cidadão.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Fontes e datas</h2>
+    <ul>
+      <li>Saldo de medicamentos: consulta oficial da Prefeitura de Jacarezinho (<a href="https://jacarezinho.celk.com.br/consulta-medicamento" target="_blank" rel="noopener">jacarezinho.celk.com.br/consulta-medicamento</a>); exemplos relidos em 29/12/2026 às 13h42 e ~0h30.</li>
+      <li>Postos, endereços e telefones: <a href="https://www.jacarezinho.pr.gov.br/pagina/1627_Unidades-Basicas-de-Saude-UBS.html" target="_blank" rel="noopener">página de UBS da Prefeitura</a>, <a href="https://jacarezinho.pr.gov.br/pagina/1776_Carta-de-ServicosSecretaria-de-Saude.html" target="_blank" rel="noopener">Carta de Serviços da Secretaria de Saúde</a> e cadastro CNES, conferidos em 29/12/2026.</li>
+      <li>Fila: <a href="https://jacarezinho.celk.com.br/lista-publica" target="_blank" rel="noopener">Lista de Espera oficial</a>. Arboviroses: InfoDengue, semana 48/2026. Dinheiro: FNS/InvestSUS 2026, SIOPS 2025 e Portal da Transparência até 16/12/2026. Recesso: Decreto 11.625/2026. Validação ampla lida em 29/12/2026, 13h32–13h42.</li>
+      <li>Direitos e serviços locais e doenças acompanhadas: leitura pública de 29/12/2026 (Carta de Serviços, documentos municipais, 19ª Regional, SESA/PR, Ministério da Saúde, Lei nº 15.378/2026 e InfoDengue). Fluxo local não confirmado está declarado no cartão.</li>
+    </ul>
+    <p>Este é um painel cidadão independente, feito para facilitar a verificação. Não substitui a orientação do seu posto, do médico ou da farmácia, e não guarda nenhum dado pessoal.</p>
+    <div class="credito">
+      <span>Saúde Jacarezinho · protótipo para verificação</span>
+      <span>Feito por <strong>@karlos_dev</strong></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var tamanhos = [18, 20, 22], nivel = 0;
+  document.getElementById("btnFonte").addEventListener("click", function(){
+    nivel = (nivel + 1) % tamanhos.length;
+    document.documentElement.style.setProperty("--fonte", tamanhos[nivel] + "px");
+    this.textContent = nivel === 0 ? "A+ letra maior" : "A letra normal";
+  });
+
+  /* Catálogo local essencial: último saldo validado na consulta oficial.
+     fp = consta no elenco gratuito da Farmácia Popular (41 itens, desde 14/02/2025),
+     conforme validação de 29/12/2026. */
+  var MEIO_DIA = { texto:"29/12/2026 às 13h42 (relido no navegador)", ts:new Date("2026-12-29T13:42:00-03:00").getTime() };
+  var MADRUGADA = { texto:"madrugada de 29/12/2026, por volta de 0h30", ts:new Date("2026-12-29T00:30:00-03:00").getTime() };
+  var exemplos = [
+    { chaves:["losartana"], nome:"Losartana potássica 50 mg", saldo:12180, quando:MEIO_DIA, fp:true },
+    { chaves:["metformina 500","metformina500"], nome:"Metformina 500 mg", saldo:0, quando:MEIO_DIA, fp:true },
+    { chaves:["metformina 850","metformina850"], nome:"Metformina 850 mg", saldo:600, quando:MEIO_DIA, fp:true },
+    { chaves:["hidroclorotiazida","hidrocloro"], nome:"Hidroclorotiazida 25 mg", saldo:0, quando:MEIO_DIA, fp:true },
+    { chaves:["anlodipino"], nome:"Anlodipino 5 mg", saldo:10440, quando:MADRUGADA, fp:true },
+    { chaves:["enalapril"], nome:"Enalapril 20 mg", saldo:15000, quando:MADRUGADA, fp:false },
+    { chaves:["fluoxetina"], nome:"Fluoxetina 20 mg", saldo:67800, quando:MADRUGADA, fp:false },
+    { chaves:["ibuprofeno"], nome:"Ibuprofeno 600 mg", saldo:62000, quando:MADRUGADA, fp:false },
+    { chaves:["amoxicilina"], nome:"Amoxicilina 500 mg", saldo:27500, quando:MADRUGADA, fp:false }
+  ];
+  function normalizar(t){
+    return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+  }
+  function idade(ts){
+    var diff = Date.now() - ts;
+    if(diff < 0) return { texto:"", antigo:false };
+    var horas = diff / 3600000;
+    if(horas < 1){
+      var min = Math.max(1, Math.round(diff / 60000));
+      return { texto:"há " + min + (min === 1 ? " minuto" : " minutos"), antigo:false };
+    }
+    if(horas < 24){
+      var h = Math.round(horas);
+      return { texto:"há " + h + (h === 1 ? " hora" : " horas"), antigo:false };
+    }
+    var dias = Math.floor(horas / 24);
+    return { texto:"há " + dias + (dias === 1 ? " dia" : " dias"), antigo:true };
+  }
+  var resultado = document.getElementById("resultado");
+  var campo = document.getElementById("campoRemedio");
+  var botoes =
+    '<div class="botoes">' +
+    '<a class="btn" href="https://jacarezinho.celk.com.br/consulta-medicamento" target="_blank" rel="noopener">Conferir agora no site oficial</a>' +
+    '<a class="btn secundario" href="tel:+554339113059">Confirmar por telefone: (43) 3911-3059</a>' +
+    "</div>";
+  var textoGratis = '<p class="gratis"><strong>Também é de graça na Farmácia Popular.</strong> Este remédio está no elenco gratuito do programa. Leve receita válida, documento com foto e CPF a uma farmácia com o selo “Aqui Tem Farmácia Popular” — e confirme se tem hoje antes de ir. Veja a lista na seção Farmácia Popular, abaixo.</p>';
+
+  function mostrar(termo){
+    var t = normalizar(termo);
+    if(!t){ campo.focus(); return; }
+    var achado = null;
+    for(var i=0;i<exemplos.length;i++){
+      for(var j=0;j<exemplos[i].chaves.length;j++){
+        if(t.indexOf(exemplos[i].chaves[j]) !== -1){ achado = exemplos[i]; break; }
+      }
+      if(achado) break;
+    }
+    if(!achado && t.indexOf("metformina") !== -1){
+      var idM = idade(MEIO_DIA.ts);
+      resultado.className = "resultado mostrar geral";
+      resultado.innerHTML = "<h3>Metformina: qual é a dose?</h3>" +
+        "<p>Na última consulta conferida (<strong>" + MEIO_DIA.texto + "</strong>" + (idM.texto ? ", " + idM.texto : "") + "), a <strong>metformina 500 mg estava com saldo zerado</strong> e a <strong>metformina 850 mg tinha saldo de 600</strong>. Toque num dos exemplos acima ou confira a sua dose na página oficial. Não troque a dose por conta própria.</p>" +
+        (idM.antigo ? '<p class="antigo">Dado antigo: esta leitura passou de 24 horas. Confira agora no site oficial ou ligue antes de ir.</p>' : "") +
+        textoGratis + botoes;
+      resultado.scrollIntoView({behavior:"smooth", block:"nearest"});
+      return;
+    }
+    if(achado){
+      var tem = achado.saldo > 0;
+      var id = idade(achado.quando.ts);
+      resultado.className = "resultado mostrar " + (tem ? "tem" : "naotem");
+      resultado.innerHTML =
+        "<h3>" + achado.nome + "</h3>" +
+        '<div class="saldo">' + (tem ? "Saldo: " + achado.saldo.toLocaleString("pt-BR") : "Saldo zerado") + "</div>" +
+        "<p>Último saldo conferido na consulta oficial em <strong>" + achado.quando.texto + "</strong>" + (id.texto ? " (" + id.texto + ")" : "") + ". O saldo muda durante o dia. " +
+        (tem
+          ? "O detalhe desse saldo apareceu no Almoxarifado Central – CAF Farmácia (Rua Paraná, 478, Centro), sem divisão por posto. <strong>Ligue para o seu posto e confirme antes de ir.</strong>"
+          : "Saldo zerado na tela não prova falta em toda a rede. Fale com o seu posto ou veja a Farmácia Popular abaixo. <strong>Não pare o tratamento por conta própria.</strong>") +
+        "</p>" +
+        (id.antigo ? '<p class="antigo">Dado antigo: esta leitura passou de 24 horas. Confira agora no site oficial ou ligue antes de ir.</p>' : "") +
+        (achado.fp ? textoGratis : "") +
+        botoes;
+    } else {
+      resultado.className = "resultado mostrar geral";
+      resultado.innerHTML =
+        "<h3>Sem leitura deste remédio no catálogo do painel</h3>" +
+        "<p>“" + termo.replace(/</g,"&lt;") + "” ainda não está no catálogo local conferido — isso <strong>não</strong> quer dizer que esteja faltando. O saldo de qualquer remédio está na consulta oficial da Prefeitura, sem senha nem cadastro: digite o nome sem a marca e olhe a coluna “Saldo Disponível”.</p>" + botoes;
+    }
+    resultado.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  document.getElementById("formBusca").addEventListener("submit", function(e){
+    e.preventDefault();
+    mostrar(campo.value);
+  });
+  var chips = document.querySelectorAll(".chip");
+  for(var c=0;c<chips.length;c++){
+    chips[c].addEventListener("click", function(){
+      campo.value = this.textContent.trim();
+      mostrar(this.getAttribute("data-remedio"));
+    });
+  }
+
+  /* Postos: lista da Prefeitura (29/12/2026) x CNES, divergências declaradas.
+     Equipe: vínculos cadastrados por ocupação, espelhos CNES ~10/2026, sem nomes. */
+  var postos = [
+    { nome:"USF Central – Moyses Lupion", bairro:"Centro", endereco:"Rua 2 de Abril, 740, Centro", tel:"(43) 3911-3126", telHref:"+554339113126",
+      equipe:"Equipe cadastrada no CNES (Centro de Saúde): 72 vínculos, incluindo 6 agentes comunitários, 10 enfermeiros, 12 técnicos de enfermagem, 5 dentistas e médicos clínicos e de Saúde da Família. O Centro concentra serviços além do posto.",
+      ressalva:"O CNES lista o Centro de Saúde na Rua Professor Rodrigo, 670, com o mesmo telefone e horário cadastral diferente do informado pela Prefeitura. Confirme endereço e horário ao ligar." },
+    { nome:"Centro de Atendimento COVID-19 – Unidade Sentinela", bairro:"Centro", endereco:"Rua Santos Dumont, 131, Centro", tel:"(43) 3911-3259", telHref:"+554339113259",
+      ressalva:"No CNES consta como posto de coleta, com horário cadastral de todos os dias. Funcionamento em fim de semana não confirmado pela Prefeitura — ligue antes." },
+    { nome:"UBS Panorama – Roberto Olavo Setti", bairro:"Panorama", endereco:"Av. Pedro Coelho de Miranda, 471, Panorama", tel:"(43) 3911-3216", telHref:"+554339113216",
+      equipe:"Equipe cadastrada no CNES: 17 vínculos, incluindo 4 agentes comunitários, 2 agentes de endemias, enfermeiro e médicos de Saúde da Família e clínico, e 1 dentista.",
+      ressalva:"O CNES registra o número 829 na mesma avenida, sem telefone, com horário cadastral 07h–17h. Confirme o número ao ligar." },
+    { nome:"UAPSF Parque Bela Vista – Saúde da Mulher e da Criança", bairro:"Parque Bela Vista", endereco:"Rua Presidente Castelo Branco, 987, Parque Bela Vista", tel:"(43) 3911-3062", telHref:"+554339113062",
+      equipe:"Equipe cadastrada no CNES: 24 vínculos, incluindo 5 agentes comunitários, 2 agentes de endemias, 2 enfermeiros e 3 médicos de Saúde da Família, e 2 dentistas.",
+      ressalva:"Endereço e telefone iguais nas duas fontes; o horário cadastral do CNES (07h–17h) diverge do informado pela Prefeitura." },
+    { nome:"USF Aeroporto – Dr. Domingos Módena", bairro:"Aeroporto", endereco:"Rua Camilo Nunes, 320, Aeroporto", tel:"(43) 3911-3101", telHref:"+554339113101",
+      equipe:"Equipe cadastrada no CNES: 21 vínculos, incluindo 7 agentes comunitários, 2 agentes de endemias, enfermeiro e médicos de Saúde da Família e clínico, e 2 dentistas.",
+      ressalva:"Endereço e telefone iguais nas duas fontes; só o horário cadastral diverge." },
+    { nome:"USF Aeroporto II", bairro:"Jardim Paraíso", soCnes:true, endereco:"Rua Simão Shuminsk, 53, Jardim Paraíso", tel:"(43) 3911-3101", telHref:"+554339113101",
+      equipe:"Equipe cadastrada no CNES: 23 vínculos, incluindo 6 agentes comunitários, 3 médicos clínicos e 3 técnicos de enfermagem.",
+      ressalva:"Esta unidade consta no CNES, mas não na página de UBS da Prefeitura. O telefone cadastral é o mesmo da USF Aeroporto. Confirme na Secretaria se está atendendo e qual é o horário." },
+    { nome:"USF Jardim São Luiz – Dr. Yolando Rocha Batista", bairro:"Jardim São Luiz", endereco:"Rua Jandaia, 349, Jardim São Luiz", tel:"(43) 3911-3066", telHref:"+554339113066",
+      equipe:"Equipe completa não obtida nesta validação; o espelho do CNES consultado mostrava 2 médicos (competência 08/2026). Não é número fechado de equipe.",
+      ressalva:"Endereço e telefone iguais nas duas fontes; só o horário cadastral diverge." },
+    { nome:"USF Vila São Pedro I – Irmã Margarida (Filipak)", bairro:"Dom Pedro Filipack", endereco:"Rua Jânio Quadros, 175, Dom Pedro Filipack", tel:"(43) 3911-3122", telHref:"+554339113122",
+      equipe:"Equipe cadastrada no CNES: 20 vínculos, incluindo 6 agentes comunitários, 2 agentes de endemias e médicos clínicos e de Saúde da Família.",
+      ressalva:"O CNES lista outro telefone para esta unidade: (43) 3911-3215 — o 3911-3122 da Prefeitura é o mesmo da Vila São Pedro II. Se um não atender, tente o outro." },
+    { nome:"USF Vila São Pedro II – Dr. João Tavares de Arruda", bairro:"Vila São Pedro", endereco:"Rua Tancredo Neves, 140, Vila São Pedro", tel:"(43) 3911-3122", telHref:"+554339113122",
+      equipe:"Equipe cadastrada no CNES: 20 vínculos, incluindo 6 agentes comunitários, 2 agentes de endemias e 2 médicos de Saúde da Família.",
+      ressalva:"Endereço e telefone iguais nas duas fontes; só o horário cadastral diverge." },
+    { nome:"USF Marques dos Reis – Honória Pedrão", bairro:"Marques dos Reis", endereco:"Avenida Willie Davis, 173, Marques dos Reis", tel:"(43) 3529-1148", telHref:"+554335291148",
+      equipe:"Equipe cadastrada no CNES: 20 vínculos, incluindo 3 agentes comunitários, 2 agentes de endemias, 3 médicos clínicos e 2 dentistas.",
+      ressalva:"O CNES registra Rua Willie Davids, 277, com o mesmo telefone. É distrito afastado: confirme o endereço ao ligar para não perder a viagem." },
+    { nome:"USF Vila Setti – João Belo Neto", bairro:"Pompeia", endereco:"Rua Yolando Rocha Batista, 369, Pompeia", tel:"(43) 3911-3063", telHref:"+554339113063",
+      equipe:"Equipe cadastrada no CNES (Vila Setti I): 23 vínculos, incluindo 7 agentes comunitários, 2 agentes de endemias, 2 enfermeiros e 2 médicos de Saúde da Família.",
+      ressalva:"Endereço e telefone iguais nas duas fontes; só o horário cadastral diverge." }
+  ];
+
+  var lista = document.getElementById("listaPostos");
+  var html = "";
+  postos.forEach(function(p){
+    html += '<article class="posto" data-busca="' + normalizar(p.nome + " " + p.bairro + " " + p.endereco) + '">' +
+      '<span class="bairro' + (p.soCnes ? " so-cnes" : "") + '">' + p.bairro + (p.soCnes ? " · só no CNES" : "") + "</span>" +
+      "<h3>" + p.nome + "</h3>" +
+      "<address>" + p.endereco + "<br>" + (p.soCnes
+        ? "Horário não confirmado na página da Prefeitura — confirme com a Secretaria: (43) 3911-3059"
+        : "Horário (Prefeitura): 08h–11h30 e 13h–17h") + "</address>" +
+      (p.equipe ? '<div class="equipe">' + p.equipe + "</div>" : "") +
+      (p.ressalva ? '<div class="ressalva">' + p.ressalva + "</div>" : "") +
+      '<a class="tel" href="tel:' + p.telHref + '">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>' +
+        "Ligar: " + p.tel + "</a>" +
+      "</article>";
+  });
+  lista.innerHTML = html;
+
+  var filtro = document.getElementById("filtroPosto");
+  var semPosto = document.getElementById("semPosto");
+  var botoesCopiar = document.querySelectorAll("[data-copiar]");
+  botoesCopiar.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var alvo = document.getElementById(btn.getAttribute("data-copiar"));
+      if(!alvo) return;
+      var texto = alvo.textContent.trim();
+      function ok(){ btn.textContent = "Texto copiado. Cole onde precisar."; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(texto).then(ok, function(){ selecionar(); });
+      } else { selecionar(); }
+      function selecionar(){
+        var r = document.createRange(); r.selectNodeContents(alvo);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        btn.textContent = "Texto selecionado. Toque e segure para copiar.";
+      }
+    });
+  });
+
+  filtro.addEventListener("input", function(){
+    var t = normalizar(filtro.value);
+    var visiveis = 0;
+    var cartoes = lista.querySelectorAll(".posto");
+    cartoes.forEach(function(card){
+      var mostra = !t || card.getAttribute("data-busca").indexOf(t) !== -1;
+      card.style.display = mostra ? "" : "none";
+      if(mostra) visiveis++;
+    });
+    semPosto.style.display = visiveis === 0 ? "block" : "none";
+  });
+})();
+</script>
+</body>
+</html>
