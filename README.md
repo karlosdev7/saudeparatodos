@@ -8,7 +8,9 @@ Painel cidadão **independente** de Jacarezinho/PR para consultar remédio, post
 
 - Busca de remédio em catálogo local com último saldo validado, data/hora da leitura, aviso de dado antigo e botão para conferir na consulta oficial do município.
 - Postos de saúde com endereço, telefone clicável, equipe agregada e divergências entre Prefeitura e CNES declaradas.
-- Farmácia Popular, fila do SUS como ponte oficial, vacina, dengue e arboviroses, dinheiro da saúde e canais oficiais.
+- PAP 24h — Pronto Atendimento Primário, Rua 2 de Abril, 740, Centro, com funcionamento no recesso e limitações declaradas.
+- Seção **“Diário Oficial — Saúde”**, só com atos oficiais úteis ao cidadão, com data, título, página quando conferida e link para o PDF/índice.
+- Farmácia Popular, Farmácia Municipal separada da Farmácia do Paraná, fila do SUS como ponte oficial, vacina, dengue e arboviroses, Casa Rosa, dinheiro da saúde, pontes federais e canais oficiais.
 - Seção **“Você tem direito. Veja como pedir”**: remédio negado, fila, TFD/transporte, exame/consulta/cirurgia, saúde bucal, saúde mental/CAPS, vacina atrasada, agente comunitário, Cartão SUS, ouvidoria e direitos do paciente.
 - Seção **“Doenças acompanhadas em Jacarezinho”**, só com dado público validado e datado, sem ranking inventado.
 
