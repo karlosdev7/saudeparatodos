@@ -23,3 +23,7 @@ Limitações declaradas na página: saldo de remédio muda e não é garantia de
 ## Crédito
 
 Feito por **@karlos_dev** — Karlos | IA • Tech • Cultura, Jacarezinho/PR.
+
+## Verificação mais recente
+
+30/12/2026 (manhã): saldos dos 9 medicamentos relidos na consulta oficial entre 7h45 e 7h47; Farmácia Popular com 9 credenciadas ativas (painel atualizado em 30/12/2026 às 07h25, dados até 29/12/2026); dengue/chikungunya/zika até a semana epidemiológica 51/2026 (InfoDengue). O índice do Diário Oficial não abriu na manhã de 30/12/2026 pela rota de verificação; vale o corte de 29/12/2026 (nº 3.608) até nova conferência, declarado na página.
