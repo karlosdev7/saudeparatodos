@@ -8,7 +8,8 @@ Painel cidadão **independente** de Jacarezinho/PR para consultar remédio, post
 
 - Busca de remédio em catálogo local com último saldo validado, data/hora da leitura, aviso de dado antigo e botão para conferir na consulta oficial do município.
 - Postos de saúde com endereço, telefone clicável, equipe agregada e divergências entre Prefeitura e CNES declaradas.
-- PAP 24h — Pronto Atendimento Primário, Rua 2 de Abril, 740, Centro, com funcionamento no recesso e limitações declaradas.
+- PAP 24h — Pronto Atendimento Primário, Rua 2 de Abril, 740, Centro, com funcionamento no recesso, limitações declaradas e aviso da intervenção de gestão no PAM/PAP (Decreto nº 11.688/2026, Diário Oficial nº 3.608 Extra, de 29/12/2026, p. 1), sem valor liberado e sem fechamento ou mudança de endereço/horário no decreto.
+- Orçamento da saúde em 2027 (Lei nº 4.917/2026, Diário Oficial nº 3.607, de 29/12/2026, pp. 8–10): R$ 54.865.000,00 previstos para a Secretaria Municipal de Saúde, subfunções e emendas de R$ 1.690.000,00 já dentro do orçamento, com explicação de que previsão não é liberação nem pagamento.
 - Seção **“Diário Oficial — Saúde”**, só com atos oficiais úteis ao cidadão, com data, título, página quando conferida e link para o PDF/índice.
 - Farmácia Popular, Farmácia Municipal separada da Farmácia do Paraná, fila do SUS como ponte oficial, vacina, dengue e arboviroses, Casa Rosa, dinheiro da saúde, pontes federais e canais oficiais.
 - Seção **“Você tem direito. Veja como pedir”**: remédio negado, fila, TFD/transporte, exame/consulta/cirurgia, saúde bucal, saúde mental/CAPS, vacina atrasada, agente comunitário, Cartão SUS, ouvidoria e direitos do paciente.
@@ -26,4 +27,4 @@ Feito por **@karlos_dev** — Karlos | IA • Tech • Cultura, Jacarezinho/PR.
 
 ## Verificação mais recente
 
-30/12/2026 (manhã): saldos dos 9 medicamentos relidos na consulta oficial entre 7h45 e 7h47; Farmácia Popular com 9 credenciadas ativas (painel atualizado em 30/12/2026 às 07h25, dados até 29/12/2026); dengue/chikungunya/zika até a semana epidemiológica 51/2026 (InfoDengue). O índice do Diário Oficial não abriu na manhã de 30/12/2026 pela rota de verificação; vale o corte de 29/12/2026 (nº 3.608) até nova conferência, declarado na página.
+30/12/2026: saldos dos 9 medicamentos relidos na consulta oficial entre 7h45 e 7h47; Farmácia Popular com 9 credenciadas ativas (painel atualizado em 30/12/2026 às 07h25, dados até 29/12/2026); dengue/chikungunya/zika até a semana epidemiológica 51/2026 (InfoDengue). Diário Oficial nº 3.607 Ordinária e nº 3.608 Extra, ambos de 29/12/2026, conferidos página por página: orçamento da saúde para 2027 e intervenção de gestão no PAM/PAP, sem pagamento, repasse ou liberação imediata para a saúde.
